@@ -220,9 +220,9 @@ def brl(v):
     return f"-R$ {s}" if round(v) < 0 else f"R$ {s}"
 
 
-def antes_e_depois(empresa):
+def antes_e_depois(empresa, semanas=13):
     """A resposta simples para o lojista: hoje, com split e o que fazer."""
-    d, p, devem = diagnostico_split(empresa), projecao(empresa), cobrancas(empresa)
+    d, p, devem = diagnostico_split(empresa), projecao(empresa, semanas), cobrancas(empresa)
     afeta, menor = d["pode_usar_split"], p["menor_saldo"]
     hoje, depois = menor["saldo_sem_split"], menor["saldo_com_split" if afeta else "saldo_sem_split"]
     cobrando = menor["saldo_split_cobranca"]["valor"]

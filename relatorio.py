@@ -363,7 +363,7 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
     ws.conditional_formatting.add("B11:C12", CellIsRule(operator="lessThan", formula=["0"], fill=PatternFill("solid", bgColor="F9D6D5")))
 
     por(ws, "A14", "O que fazer", negrito=True, tam=12, cor=AZUL)
-    for n, texto in enumerate(calculo.antes_e_depois(empresa)["acoes"], 15):
+    for n, texto in enumerate(calculo.antes_e_depois(empresa, semanas)["acoes"], 15):
         ws.merge_cells(f"A{n}:D{n}")
         por(ws, f"A{n}", f"{n - 14}. {texto}".replace("R$ ", "R$\u00a0"), tam=11, quebra=True)
         ws.row_dimensions[n].height = 34

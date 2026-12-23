@@ -61,9 +61,7 @@ Neste teste, o Excel é salvo no computador que roda o servidor. Na versão real
 
 ## Testes automáticos
 
-A cada pull request e a cada envio para a `main`, o GitHub roda `.github/workflows/testes.yml`: procura erros no código, roda o `testes.py` no Windows e no Linux e testa o `instalar.bat`. Não usa internet para a IA nem precisa de chave.
-
-Para rodar aqui: `.venv\Scripts\python.exe testes.py`
+`.venv\Scripts\python.exe testes.py` confere os dados, as contas, o Excel, as telas, a conversa e o servidor MCP. Não usa internet nem precisa de chave. O `instalar.bat` também roda esses testes.
 
 ## Simplificações
 

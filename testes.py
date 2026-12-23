@@ -131,6 +131,54 @@ class Testes(unittest.TestCase):
                 ia.perguntar("Oi")
         self.assertEqual(ia.historico, [])
 
+    def test_dados_ficticios_sao_coerentes(self):
+        for empresa in calculo.listar_empresas():
+            perfil, vendas, contas = calculo.carregar(empresa)
+            self.assertEqual(len({v["id"] for v in vendas}), len(vendas))
+            self.assertTrue(contas and all(c["valor"] > 0 for c in contas))
+            for v in vendas:
+                with self.subTest(empresa=empresa, venda=v["id"]):
+                    self.assertGreater(v["valor"], 0)
+                    self.assertIn(v["tipo"], ("PF", "PJ"))
+                    self.assertIn(v["meio"], ("Pix", "Boleto", "Cartão"))
+                    self.assertTrue(v["data"] <= v["vencimento"] and v["data"] < perfil["hoje"])
+                    self.assertTrue(v["pago_em"] is None or v["vencimento"] <= v["pago_em"] < perfil["hoje"])
+
+    def test_totais_fecham(self):
+        for empresa in calculo.listar_empresas():
+            with self.subTest(empresa):
+                _, vendas, _ = calculo.carregar(empresa)
+                r, p = calculo.resumo_vendas(empresa), calculo.projecao(empresa, 26)
+                pago = sum(v["valor"] for v in vendas if v["pago_em"])
+                self.assertAlmostEqual(pago + r["a_receber"] + r["atrasado"], r["total"], 4)
+                self.assertAlmostEqual(sum(r["pct_por_meio"].values()), 1)
+                entra = sum(x["a_receber"] + x["vendas_novas"] - x["compras"] - x["contas"] for x in p["linhas"])
+                saldo, soma = p["premissas"]["saldo"], lambda campo: sum(x[campo] for x in p["linhas"])
+                self.assertAlmostEqual(p["saldo_final"]["saldo_sem_split"], saldo + entra - soma("imposto_sem_split"), 4)
+                com_split = saldo + entra - soma("retido_split") - soma("imposto_com_split")
+                self.assertAlmostEqual(p["saldo_final"]["saldo_com_split"], com_split, 4)
+                self.assertAlmostEqual(p["saldo_final"]["saldo_split_cobranca"], com_split + r["atrasado"] * p["recuperacao"], 4)
+
+    def test_conselhos_do_excel_seguem_as_semanas_pedidas(self):
+        for semanas in (4, 13, 26):
+            with self.subTest(semanas), tempfile.TemporaryDirectory() as pasta:
+                arquivo = executar("gerar_relatorio_excel", {"semanas": semanas}, "distribuidora", pasta)["arquivo"]
+                livro = load_workbook(arquivo, data_only=True)
+                textos = " ".join(str(livro["Antes e depois"][f"A{n}"].value) for n in range(15, 19))
+                livro.close()
+                sobra = calculo.projecao("distribuidora", semanas)["impostos"][-1]["credito_final"] > 0
+                self.assertEqual("crédito das compras" in textos, sobra)
+
+    def test_conversa_completa(self):
+        cli = Path(__file__).with_name("cli.py")
+        with tempfile.TemporaryDirectory() as pasta:
+            r = subprocess.run([sys.executable, str(cli), "--ia", "demo", "--pasta", pasta], capture_output=True, encoding="utf-8",
+                               timeout=60, input="1\n4\n4\n/ajuda\n/empresa\n1\n/empresa xyz\nbom dia\n/sair\n")
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            for texto in ("Agora: Clínica", "Nada muda para você", "Opções: clinica, distribuidora", "Posso mostrar"):
+                self.assertIn(texto, r.stdout)
+            self.assertEqual(len(list(Path(pasta).glob("*.xlsx"))), 2)  # o segundo não apaga o primeiro
+
 
 if __name__ == "__main__":
     unittest.main()
