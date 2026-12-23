@@ -3,6 +3,7 @@
 O banco fica em .local e guarda as vendas novas. Para recomeçar, feche e apague a pasta .local.
 """
 import json
+import os
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -60,7 +61,7 @@ def ultimas(ambiente):
 
 def main():
     print("Ligando o PostgreSQL...", flush=True)
-    ambiente = amb.Ambiente(amb.RAIZ / ".local")
+    ambiente = amb.Ambiente(Path(os.environ.get("IZAP_BANCO", amb.RAIZ / ".local")))
     ambiente.observar = ver_sql
     for nome in ("resumo_vendas", "cobrancas", "diagnostico_split", "projecao", "antes_e_depois"):
         observar(calculo, nome)

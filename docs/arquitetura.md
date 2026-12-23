@@ -127,7 +127,9 @@ erDiagram
 | Regras `CHECK` | O banco recusa valor negativo ou pagamento antes da venda |
 | `pago_em` vazio | Significa venda em aberto |
 
-**Isolamento:** a integração informa o usuário, o banco descobre a empresa dele e esconde todas as outras linhas. As funções da IA entram com um usuário que só lê. A gravação da demonstração usa outro acesso, separado.
+## Isolamento entre empresas
+
+A integração informa o usuário, o banco descobre a empresa dele e esconde todas as outras linhas. As funções da IA entram com um usuário que só lê. A gravação da demonstração usa outro acesso, separado.
 
 ## Por que cada decisão
 
