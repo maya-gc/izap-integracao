@@ -10,7 +10,7 @@ O produto: ChatGPT e Claude consultam os dados do lojista na iZap, sem fazer con
 | `banco/` | Tabelas e regras de acesso |
 | `infra/` | A AWS como código (SAM) |
 | `local/` | Dados fictícios, servidor local e exportação. Não vai para a AWS |
-| `docs/` | Ideia, requisitos, arquitetura e qualidade |
+| `docs/` | Ideia, requisitos, arquitetura, tecnologias, qualidade e plano para a AWS |
 
 ## Usar neste computador
 

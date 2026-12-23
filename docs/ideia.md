@@ -1,6 +1,6 @@
 # A ideia
 
-**O lojista pergunta no ChatGPT ou no Claude, e a iZap responde com os números do próprio negócio.**
+**O lojista pergunta em uma conversa com a IA, e a iZap responde com os números do próprio negócio.**
 
 ## Por quê
 
@@ -23,10 +23,10 @@ São hipóteses de valor. O próximo passo é testar com lojistas: eles pergunta
 
 | Parte | Onde fica |
 | --- | --- |
-| Conversa | No ChatGPT ou no Claude, que o lojista já usa |
-| Contas e regras | Em funções Python, feitas para a AWS Lambda |
+| Conversa | Em um chat no navegador, com a IA Qwen rodando no computador |
+| Contas e regras | Em funções Python |
 | Dados dos clientes | No PostgreSQL |
-| Mensagens prontas e Excel | No S3 |
+| Excel | Em uma pasta, pronto para baixar |
 
 ## Como
 
@@ -34,4 +34,4 @@ São hipóteses de valor. O próximo passo é testar com lojistas: eles pergunta
 2. **O código faz a conta** com os dados daquela empresa.
 3. **A IA explica** o resultado em linguagem simples.
 
-A IA nunca calcula, não escolhe a empresa e não envia mensagem. Hoje tudo roda em um computador, com dados fictícios. A infraestrutura da AWS está escrita, mas ainda não foi publicada.
+A IA nunca calcula, não escolhe a empresa e não envia mensagem. Tudo roda em um computador, com dados fictícios.
