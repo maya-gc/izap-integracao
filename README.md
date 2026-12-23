@@ -59,6 +59,12 @@ Nas configurações do ChatGPT, adicione um conector com o endereço que o ngrok
 
 Neste teste, o Excel é salvo no computador que roda o servidor. Na versão real, a iZap precisa devolver um link para baixar o arquivo.
 
+## Testes automáticos
+
+A cada pull request e a cada envio para a `main`, o GitHub roda `.github/workflows/testes.yml`: procura erros no código, roda o `testes.py` no Windows e no Linux e testa o `instalar.bat`. Não usa internet para a IA nem precisa de chave.
+
+Para rodar aqui: `.venv\Scripts\python.exe testes.py`
+
 ## Simplificações
 
 - O valor da venda já inclui IBS e CBS, com alíquota total de 10,5% em 2027.
