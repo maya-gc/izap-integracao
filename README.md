@@ -4,7 +4,9 @@
 
 Protótipo feito para o processo seletivo de desenvolvedora na iZap. Esta é a parte de trás: funções em Python que leem o PostgreSQL, fazem as contas e montam um Excel para o contador. A tela fica em [izap-exibicao](https://github.com/maya-gc/izap-exibicao).
 
-![Chat à esquerda e, à direita, a integração consultando o banco](docs/imagens/ao-vivo.png)
+## ▶ [Assista ao vídeo do projeto (4 min)](https://youtu.be/REnOaZW6ss4)
+
+[![Chat à esquerda e, à direita, a integração consultando o banco](docs/imagens/ao-vivo.png)](https://youtu.be/REnOaZW6ss4)
 
 ## O problema
 
