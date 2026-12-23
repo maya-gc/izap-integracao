@@ -23,10 +23,13 @@ logging.getLogger("pixeltable_pgserver").setLevel(logging.WARNING)
 EMPRESAS = {"distribuidora": "usuario-distribuidora", "clinica": "usuario-clinica"}
 
 
-def _consultar(conexao):
+def _consultar(conexao, observar=None):
     def consultar(sql, **p):
         cursor = conexao.execute(re.sub(r"(?<!:):([a-z]+)", r"%(\1)s", sql), p) if p else conexao.execute(sql)
-        return cursor.fetchall() if cursor.description else []
+        linhas = cursor.fetchall() if cursor.description else []
+        if observar:
+            observar(sql, len(linhas))
+        return linhas
     return consultar
 
 
@@ -55,6 +58,8 @@ def semear(consultar, pasta, usuario):
 
 
 class Ambiente:
+    observar = None  # ao_vivo.py usa para mostrar cada consulta
+
     def __init__(self, pasta):
         """`pasta` recebe um banco novo; se já existir um dentro dela, ele é reaproveitado."""
         self.pasta = Path(pasta)
@@ -74,13 +79,13 @@ class Ambiente:
     @contextmanager
     def como_dono(self):
         with psycopg.connect(self.dono, row_factory=dict_row) as c:
-            yield _consultar(c)
+            yield _consultar(c, self.observar)
 
     @contextmanager
-    def como_aplicacao(self):
+    def como_aplicacao(self, silencio=False):
         """O mesmo usuário restrito que as funções usam na AWS."""
         with psycopg.connect(self.dono, user="izap_app", password="senhalocal", row_factory=dict_row) as c:
-            yield _consultar(c)
+            yield _consultar(c, None if silencio else self.observar)
 
     def _guardar(self, caminho):
         destino = self.arquivos / caminho.name
