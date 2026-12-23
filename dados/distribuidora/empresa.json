@@ -1,0 +1,9 @@
+{
+  "nome": "Distribuidora Sabor do Vale (fictícia)",
+  "setor": "Distribuição de alimentos e bebidas",
+  "regime": "simples_hibrido",
+  "saldo_inicial": 26000,
+  "compras_pct": 0.6,
+  "aliquota": 0.105,
+  "data_referencia": "2027-07-05"
+}

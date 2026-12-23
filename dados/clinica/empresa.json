@@ -1,0 +1,9 @@
+{
+  "nome": "Clínica Bem Cuidar (fictícia)",
+  "setor": "Saúde e estética",
+  "regime": "simples_tradicional",
+  "saldo_inicial": 31000,
+  "compras_pct": 0.18,
+  "aliquota": 0.0,
+  "data_referencia": "2027-07-05"
+}

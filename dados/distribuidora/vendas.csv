@@ -1,0 +1,163 @@
+﻿id;data;cliente;tipo;valor;meio;vencimento;pago_em;mensagem_whatsapp
+V0001;2027-04-01;Lanchonete Ponto Certo;PJ;1846,46;Boleto;2027-04-29;2027-04-29;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0002;2027-04-01;Hotel Serra Azul;PJ;2813,55;Boleto;2027-04-15;2027-04-15;Pode repetir o pedido da semana passada? Pago no boleto.
+V0003;2027-04-02;Bar do Tonho;PJ;4967,45;Boleto;2027-04-16;2027-04-16;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0004;2027-04-02;Renata S.;PF;501,37;Cartão;2027-05-02;2027-05-02;Vocês entregam hoje? Pago no cartão.
+V0005;2027-04-03;Pizzaria Forno Alto;PJ;4745,95;Pix;2027-04-03;2027-04-03;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0006;2027-04-03;Restaurante Panela Velha;PJ;2023,31;Boleto;2027-04-17;2027-04-17;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0007;2027-04-05;Mercado Boa Praça;PJ;2401,97;Boleto;2027-04-19;2027-04-19;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0008;2027-04-05;Mercado Boa Praça;PJ;6631,66;Pix;2027-04-05;2027-04-05;Pode repetir o pedido da semana passada? Pago no pix.
+V0009;2027-04-06;Padaria Trigo Bom;PJ;4542,6;Pix;2027-04-06;2027-04-06;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0010;2027-04-06;Pizzaria Forno Alto;PJ;1567,23;Boleto;2027-05-04;2027-05-04;Pode repetir o pedido da semana passada? Pago no boleto.
+V0011;2027-04-07;Padaria Trigo Bom;PJ;4241,97;Boleto;2027-04-14;2027-04-16;Pode repetir o pedido da semana passada? Pago no boleto.
+V0012;2027-04-07;Pizzaria Forno Alto;PJ;5547,82;Boleto;2027-04-14;2027-04-14;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0013;2027-04-08;Bar do Tonho;PJ;5720,43;Pix;2027-04-08;2027-04-08;Manda a entrega para amanhã cedo, pagamento no pix.
+V0014;2027-04-08;Lanchonete Ponto Certo;PJ;2121,97;Boleto;2027-04-15;2027-04-15;Pode repetir o pedido da semana passada? Pago no boleto.
+V0015;2027-04-09;Carlos M.;PF;397,03;Cartão;2027-05-09;2027-05-09;Quero um kit para o churrasco, pago no cartão.
+V0016;2027-04-09;Mercado Boa Praça;PJ;2505,1;Pix;2027-04-09;2027-04-09;Manda a entrega para amanhã cedo, pagamento no pix.
+V0017;2027-04-10;Bar do Tonho;PJ;3741,41;Pix;2027-04-10;2027-04-10;Manda a entrega para amanhã cedo, pagamento no pix.
+V0018;2027-04-10;Mercado Boa Praça;PJ;6583,07;Pix;2027-04-10;2027-04-10;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0019;2027-04-12;Restaurante Panela Velha;PJ;2516,62;Pix;2027-04-12;2027-04-12;Manda a entrega para amanhã cedo, pagamento no pix.
+V0020;2027-04-12;Mercearia Dona Lu;PJ;6721,18;Boleto;2027-04-26;2027-04-26;Pode repetir o pedido da semana passada? Pago no boleto.
+V0021;2027-04-13;Bar do Tonho;PJ;2227,32;Pix;2027-04-13;2027-04-13;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0022;2027-04-13;Pizzaria Forno Alto;PJ;4652,82;Pix;2027-04-13;2027-04-13;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0023;2027-04-14;Pizzaria Forno Alto;PJ;4335,28;Pix;2027-04-14;2027-04-14;Pode repetir o pedido da semana passada? Pago no pix.
+V0024;2027-04-14;Renata S.;PF;508,78;Cartão;2027-05-14;2027-05-14;Quero um kit para o churrasco, pago no cartão.
+V0025;2027-04-15;Hotel Serra Azul;PJ;2162,48;Boleto;2027-05-13;2027-05-18;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0026;2027-04-15;Bar do Tonho;PJ;3184,9;Pix;2027-04-15;2027-04-15;Pode repetir o pedido da semana passada? Pago no pix.
+V0027;2027-04-16;Mercearia Dona Lu;PJ;2581,76;Boleto;2027-05-14;2027-05-14;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0028;2027-04-16;Mercado Boa Praça;PJ;3853,34;Pix;2027-04-16;2027-04-16;Pode repetir o pedido da semana passada? Pago no pix.
+V0029;2027-04-17;Pizzaria Forno Alto;PJ;6429,25;Boleto;2027-04-24;2027-04-24;Pode repetir o pedido da semana passada? Pago no boleto.
+V0030;2027-04-17;Pizzaria Forno Alto;PJ;4864,76;Pix;2027-04-17;2027-04-17;Pode repetir o pedido da semana passada? Pago no pix.
+V0031;2027-04-19;Restaurante Panela Velha;PJ;3352,96;Pix;2027-04-19;2027-04-19;Manda a entrega para amanhã cedo, pagamento no pix.
+V0032;2027-04-19;Hotel Serra Azul;PJ;3993,64;Boleto;2027-05-17;2027-06-06;Pode repetir o pedido da semana passada? Pago no boleto.
+V0033;2027-04-20;Bar do Tonho;PJ;5194,36;Boleto;2027-04-27;2027-04-29;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0034;2027-04-20;Pizzaria Forno Alto;PJ;4991,13;Boleto;2027-04-27;2027-04-27;Pode repetir o pedido da semana passada? Pago no boleto.
+V0035;2027-04-21;Pizzaria Forno Alto;PJ;6608,5;Boleto;2027-05-19;2027-05-29;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0036;2027-04-21;Paulo F.;PF;156,77;Cartão;2027-05-21;2027-05-21;Vocês entregam hoje? Pago no cartão.
+V0037;2027-04-22;Pizzaria Forno Alto;PJ;4759,27;Boleto;2027-05-20;2027-05-25;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0038;2027-04-22;Restaurante Panela Velha;PJ;3350,65;Pix;2027-04-22;2027-04-22;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0039;2027-04-23;Padaria Trigo Bom;PJ;3726,81;Boleto;2027-05-07;2027-05-07;Pode repetir o pedido da semana passada? Pago no boleto.
+V0040;2027-04-23;Carlos M.;PF;429,69;Pix;2027-04-23;2027-04-23;Quero um kit para o churrasco, pago no pix.
+V0041;2027-04-24;Restaurante Panela Velha;PJ;2087,34;Boleto;2027-05-08;2027-05-28;Pode repetir o pedido da semana passada? Pago no boleto.
+V0042;2027-04-24;Mercearia Dona Lu;PJ;2953,78;Boleto;2027-05-22;;Pode repetir o pedido da semana passada? Pago no boleto.
+V0043;2027-04-26;Paulo F.;PF;384,81;Pix;2027-04-26;2027-04-26;Quero um kit para o churrasco, pago no pix.
+V0044;2027-04-26;Restaurante Panela Velha;PJ;3283,35;Boleto;2027-05-24;2027-05-24;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0045;2027-04-27;Mercado Boa Praça;PJ;4322,78;Boleto;2027-05-11;2027-05-11;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0046;2027-04-27;Mercado Boa Praça;PJ;1617,32;Boleto;2027-05-04;2027-05-04;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0047;2027-04-28;Bar do Tonho;PJ;4740,7;Pix;2027-04-28;2027-04-28;Pode repetir o pedido da semana passada? Pago no pix.
+V0048;2027-04-28;Lanchonete Ponto Certo;PJ;6579,2;Boleto;2027-05-05;2027-05-05;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0049;2027-04-29;Bar do Tonho;PJ;3964,88;Boleto;2027-05-06;2027-05-06;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0050;2027-04-29;Restaurante Panela Velha;PJ;5607,6;Boleto;2027-05-06;2027-05-06;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0051;2027-04-30;Padaria Trigo Bom;PJ;4946,02;Pix;2027-04-30;2027-04-30;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0052;2027-04-30;Mercearia Dona Lu;PJ;6085,31;Boleto;2027-05-28;2027-05-28;Pode repetir o pedido da semana passada? Pago no boleto.
+V0053;2027-05-01;Mercearia Dona Lu;PJ;6256,92;Boleto;2027-05-15;2027-05-19;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0054;2027-05-01;Paulo F.;PF;312,48;Cartão;2027-05-31;2027-05-31;Quero um kit para o churrasco, pago no cartão.
+V0055;2027-05-03;Bar do Tonho;PJ;6123,48;Pix;2027-05-03;2027-05-03;Pode repetir o pedido da semana passada? Pago no pix.
+V0056;2027-05-03;Mercearia Dona Lu;PJ;4255,9;Pix;2027-05-03;2027-05-03;Pode repetir o pedido da semana passada? Pago no pix.
+V0057;2027-05-04;Carlos M.;PF;226,71;Pix;2027-05-04;2027-05-04;Vocês entregam hoje? Pago no pix.
+V0058;2027-05-04;Carlos M.;PF;582,59;Pix;2027-05-04;2027-05-04;Vocês entregam hoje? Pago no pix.
+V0059;2027-05-05;Renata S.;PF;356,21;Pix;2027-05-05;2027-05-05;Vocês entregam hoje? Pago no pix.
+V0060;2027-05-05;Hotel Serra Azul;PJ;1508,75;Boleto;2027-06-02;2027-06-02;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0061;2027-05-06;Pizzaria Forno Alto;PJ;2374,31;Pix;2027-05-06;2027-05-06;Manda a entrega para amanhã cedo, pagamento no pix.
+V0062;2027-05-06;Mercado Boa Praça;PJ;5039,26;Pix;2027-05-06;2027-05-06;Manda a entrega para amanhã cedo, pagamento no pix.
+V0063;2027-05-07;Paulo F.;PF;445,93;Pix;2027-05-07;2027-05-07;Quero um kit para o churrasco, pago no pix.
+V0064;2027-05-07;Padaria Trigo Bom;PJ;5247,62;Pix;2027-05-07;2027-05-07;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0065;2027-05-08;Pizzaria Forno Alto;PJ;4100,62;Boleto;2027-06-05;2027-06-05;Pode repetir o pedido da semana passada? Pago no boleto.
+V0066;2027-05-08;Mercearia Dona Lu;PJ;5468,81;Pix;2027-05-08;2027-05-08;Manda a entrega para amanhã cedo, pagamento no pix.
+V0067;2027-05-10;Carlos M.;PF;657,77;Cartão;2027-06-09;2027-06-09;Vocês entregam hoje? Pago no cartão.
+V0068;2027-05-10;Mercearia Dona Lu;PJ;6731,12;Boleto;2027-05-17;2027-05-17;Pode repetir o pedido da semana passada? Pago no boleto.
+V0069;2027-05-11;Padaria Trigo Bom;PJ;3440,95;Boleto;2027-05-25;2027-05-28;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0070;2027-05-11;Pizzaria Forno Alto;PJ;2270,02;Boleto;2027-06-08;2027-06-08;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0071;2027-05-12;Pizzaria Forno Alto;PJ;4139,51;Boleto;2027-05-19;2027-05-19;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0072;2027-05-12;Mercado Boa Praça;PJ;4435,21;Boleto;2027-06-09;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0073;2027-05-13;Mercado Boa Praça;PJ;2467,49;Boleto;2027-05-20;2027-05-26;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0074;2027-05-13;Pizzaria Forno Alto;PJ;4389,36;Boleto;2027-06-10;2027-06-21;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0075;2027-05-14;Mercearia Dona Lu;PJ;5836,58;Boleto;2027-05-21;2027-06-02;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0076;2027-05-14;Paulo F.;PF;488,81;Pix;2027-05-14;2027-05-14;Vocês entregam hoje? Pago no pix.
+V0077;2027-05-15;Renata S.;PF;146,0;Pix;2027-05-15;2027-05-15;Vocês entregam hoje? Pago no pix.
+V0078;2027-05-15;Bar do Tonho;PJ;5275,31;Boleto;2027-05-29;2027-05-29;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0079;2027-05-17;Hotel Serra Azul;PJ;3697,79;Pix;2027-05-17;2027-05-17;Pode repetir o pedido da semana passada? Pago no pix.
+V0080;2027-05-17;Carlos M.;PF;339,37;Cartão;2027-06-16;2027-06-16;Quero um kit para o churrasco, pago no cartão.
+V0081;2027-05-18;Carlos M.;PF;153,55;Pix;2027-05-18;2027-05-18;Vocês entregam hoje? Pago no pix.
+V0082;2027-05-18;Mercado Boa Praça;PJ;6374,13;Pix;2027-05-18;2027-05-18;Pode repetir o pedido da semana passada? Pago no pix.
+V0083;2027-05-19;Mercearia Dona Lu;PJ;2085,95;Pix;2027-05-19;2027-05-19;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0084;2027-05-19;Pizzaria Forno Alto;PJ;6585,08;Boleto;2027-05-26;2027-05-26;Pode repetir o pedido da semana passada? Pago no boleto.
+V0085;2027-05-20;Mercearia Dona Lu;PJ;6112,11;Boleto;2027-06-03;2027-06-03;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0086;2027-05-20;Mercearia Dona Lu;PJ;3022,37;Pix;2027-05-20;2027-05-20;Pode repetir o pedido da semana passada? Pago no pix.
+V0087;2027-05-21;Carlos M.;PF;442,93;Pix;2027-05-21;2027-05-21;Quero um kit para o churrasco, pago no pix.
+V0088;2027-05-21;Bar do Tonho;PJ;2527,36;Boleto;2027-05-28;2027-05-28;Pode repetir o pedido da semana passada? Pago no boleto.
+V0089;2027-05-22;Restaurante Panela Velha;PJ;4680,01;Pix;2027-05-22;2027-05-22;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0090;2027-05-22;Paulo F.;PF;426,78;Pix;2027-05-22;2027-05-22;Quero um kit para o churrasco, pago no pix.
+V0091;2027-05-24;Bar do Tonho;PJ;2854,15;Pix;2027-05-24;2027-05-24;Pode repetir o pedido da semana passada? Pago no pix.
+V0092;2027-05-24;Padaria Trigo Bom;PJ;1772,34;Boleto;2027-05-31;2027-05-31;Pode repetir o pedido da semana passada? Pago no boleto.
+V0093;2027-05-25;Bar do Tonho;PJ;6222,46;Pix;2027-05-25;2027-05-25;Pode repetir o pedido da semana passada? Pago no pix.
+V0094;2027-05-25;Carlos M.;PF;666,33;Pix;2027-05-25;2027-05-25;Quero um kit para o churrasco, pago no pix.
+V0095;2027-05-26;Lanchonete Ponto Certo;PJ;2263,03;Boleto;2027-06-23;2027-06-23;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0096;2027-05-26;Lanchonete Ponto Certo;PJ;6584,06;Boleto;2027-06-23;2027-06-23;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0097;2027-05-27;Mercado Boa Praça;PJ;2773,24;Boleto;2027-06-10;2027-06-10;Pode repetir o pedido da semana passada? Pago no boleto.
+V0098;2027-05-27;Bar do Tonho;PJ;5364,61;Boleto;2027-06-03;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0099;2027-05-28;Hotel Serra Azul;PJ;1553,22;Boleto;2027-06-11;2027-06-11;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0100;2027-05-28;Carlos M.;PF;683,69;Pix;2027-05-28;2027-05-28;Quero um kit para o churrasco, pago no pix.
+V0101;2027-05-29;Pizzaria Forno Alto;PJ;6211,81;Pix;2027-05-29;2027-05-29;Manda a entrega para amanhã cedo, pagamento no pix.
+V0102;2027-05-29;Restaurante Panela Velha;PJ;6383,1;Boleto;2027-06-26;2027-06-26;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0103;2027-05-31;Carlos M.;PF;411,63;Cartão;2027-06-30;2027-06-30;Quero um kit para o churrasco, pago no cartão.
+V0104;2027-05-31;Restaurante Panela Velha;PJ;2195,94;Boleto;2027-06-14;2027-06-14;Pode repetir o pedido da semana passada? Pago no boleto.
+V0105;2027-06-01;Paulo F.;PF;650,39;Cartão;2027-07-01;2027-07-01;Quero um kit para o churrasco, pago no cartão.
+V0106;2027-06-01;Padaria Trigo Bom;PJ;1653,23;Pix;2027-06-01;2027-06-01;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0107;2027-06-02;Pizzaria Forno Alto;PJ;2517,99;Pix;2027-06-02;2027-06-02;Manda a entrega para amanhã cedo, pagamento no pix.
+V0108;2027-06-02;Lanchonete Ponto Certo;PJ;3587,26;Pix;2027-06-02;2027-06-02;Manda a entrega para amanhã cedo, pagamento no pix.
+V0109;2027-06-03;Paulo F.;PF;531,4;Pix;2027-06-03;2027-06-03;Vocês entregam hoje? Pago no pix.
+V0110;2027-06-03;Bar do Tonho;PJ;2755,28;Boleto;2027-06-17;2027-06-25;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0111;2027-06-04;Mercado Boa Praça;PJ;5706,33;Pix;2027-06-04;2027-06-04;Manda a entrega para amanhã cedo, pagamento no pix.
+V0112;2027-06-04;Paulo F.;PF;694,96;Pix;2027-06-04;2027-06-04;Quero um kit para o churrasco, pago no pix.
+V0113;2027-06-05;Paulo F.;PF;372,63;Pix;2027-06-05;2027-06-05;Quero um kit para o churrasco, pago no pix.
+V0114;2027-06-05;Restaurante Panela Velha;PJ;2371,49;Boleto;2027-06-12;2027-06-12;Pode repetir o pedido da semana passada? Pago no boleto.
+V0115;2027-06-07;Restaurante Panela Velha;PJ;5247,62;Boleto;2027-06-14;;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0116;2027-06-07;Bar do Tonho;PJ;3027,2;Boleto;2027-06-14;2027-06-24;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0117;2027-06-08;Restaurante Panela Velha;PJ;5368,82;Pix;2027-06-08;2027-06-08;Manda a entrega para amanhã cedo, pagamento no pix.
+V0118;2027-06-08;Mercearia Dona Lu;PJ;2611,87;Boleto;2027-06-15;2027-06-23;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0119;2027-06-09;Restaurante Panela Velha;PJ;4140,25;Boleto;2027-06-16;2027-06-16;Pode repetir o pedido da semana passada? Pago no boleto.
+V0120;2027-06-09;Hotel Serra Azul;PJ;5986,97;Boleto;2027-06-16;2027-06-16;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0121;2027-06-10;Restaurante Panela Velha;PJ;1914,85;Boleto;2027-06-17;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0122;2027-06-10;Mercearia Dona Lu;PJ;6334,49;Pix;2027-06-10;2027-06-10;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0123;2027-06-11;Mercearia Dona Lu;PJ;2388,55;Boleto;2027-07-09;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0124;2027-06-11;Paulo F.;PF;675,36;Pix;2027-06-11;2027-06-11;Quero um kit para o churrasco, pago no pix.
+V0125;2027-06-12;Lanchonete Ponto Certo;PJ;4103,39;Boleto;2027-06-26;2027-06-26;Pode repetir o pedido da semana passada? Pago no boleto.
+V0126;2027-06-12;Padaria Trigo Bom;PJ;3288,65;Boleto;2027-07-10;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0127;2027-06-14;Renata S.;PF;633,49;Pix;2027-06-14;2027-06-14;Quero um kit para o churrasco, pago no pix.
+V0128;2027-06-14;Lanchonete Ponto Certo;PJ;3667,53;Pix;2027-06-14;2027-06-14;Pode repetir o pedido da semana passada? Pago no pix.
+V0129;2027-06-15;Lanchonete Ponto Certo;PJ;1828,59;Boleto;2027-07-13;;Pode repetir o pedido da semana passada? Pago no boleto.
+V0130;2027-06-15;Renata S.;PF;384,45;Pix;2027-06-15;2027-06-15;Vocês entregam hoje? Pago no pix.
+V0131;2027-06-16;Mercado Boa Praça;PJ;3658,02;Pix;2027-06-16;2027-06-16;Manda a entrega para amanhã cedo, pagamento no pix.
+V0132;2027-06-16;Restaurante Panela Velha;PJ;6397,19;Boleto;2027-06-23;2027-06-23;Pode repetir o pedido da semana passada? Pago no boleto.
+V0133;2027-06-17;Carlos M.;PF;368,49;Pix;2027-06-17;2027-06-17;Vocês entregam hoje? Pago no pix.
+V0134;2027-06-17;Bar do Tonho;PJ;2090,21;Boleto;2027-06-24;2027-06-24;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0135;2027-06-18;Pizzaria Forno Alto;PJ;2808,41;Boleto;2027-06-25;2027-06-25;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0136;2027-06-18;Renata S.;PF;407,76;Cartão;2027-07-18;;Quero um kit para o churrasco, pago no cartão.
+V0137;2027-06-19;Mercado Boa Praça;PJ;2622,16;Boleto;2027-06-26;2027-06-26;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0138;2027-06-19;Lanchonete Ponto Certo;PJ;2374,19;Boleto;2027-07-17;;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0139;2027-06-21;Restaurante Panela Velha;PJ;6155,55;Pix;2027-06-21;2027-06-21;Manda a entrega para amanhã cedo, pagamento no pix.
+V0140;2027-06-21;Paulo F.;PF;181,05;Pix;2027-06-21;2027-06-21;Quero um kit para o churrasco, pago no pix.
+V0141;2027-06-22;Padaria Trigo Bom;PJ;4116,33;Boleto;2027-07-20;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0142;2027-06-22;Paulo F.;PF;540,92;Pix;2027-06-22;2027-06-22;Quero um kit para o churrasco, pago no pix.
+V0143;2027-06-23;Mercearia Dona Lu;PJ;4547,11;Pix;2027-06-23;2027-06-23;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0144;2027-06-23;Restaurante Panela Velha;PJ;3265,79;Boleto;2027-07-07;;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0145;2027-06-24;Padaria Trigo Bom;PJ;5163,72;Pix;2027-06-24;2027-06-24;Manda a entrega para amanhã cedo, pagamento no pix.
+V0146;2027-06-24;Pizzaria Forno Alto;PJ;6770,48;Boleto;2027-07-08;;Pode repetir o pedido da semana passada? Pago no boleto.
+V0147;2027-06-25;Bar do Tonho;PJ;1939,07;Boleto;2027-07-09;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0148;2027-06-25;Bar do Tonho;PJ;3150,95;Pix;2027-06-25;2027-06-25;Manda a entrega para amanhã cedo, pagamento no pix.
+V0149;2027-06-26;Padaria Trigo Bom;PJ;6085,2;Pix;2027-06-26;2027-06-26;Manda a entrega para amanhã cedo, pagamento no pix.
+V0150;2027-06-26;Hotel Serra Azul;PJ;1799,14;Boleto;2027-07-03;2027-07-03;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0151;2027-06-28;Lanchonete Ponto Certo;PJ;2195,77;Pix;2027-06-28;2027-06-28;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0152;2027-06-28;Restaurante Panela Velha;PJ;6598,32;Pix;2027-06-28;2027-06-28;Pode repetir o pedido da semana passada? Pago no pix.
+V0153;2027-06-29;Hotel Serra Azul;PJ;2578,83;Boleto;2027-07-06;;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0154;2027-06-29;Pizzaria Forno Alto;PJ;3137,38;Pix;2027-06-29;2027-06-29;Pode repetir o pedido da semana passada? Pago no pix.
+V0155;2027-06-30;Mercado Boa Praça;PJ;5980,12;Pix;2027-06-30;2027-06-30;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0156;2027-06-30;Restaurante Panela Velha;PJ;2772,71;Pix;2027-06-30;2027-06-30;Preciso reforçar o estoque de bebidas. Fecha no pix?
+V0157;2027-07-01;Pizzaria Forno Alto;PJ;5687,77;Pix;2027-07-01;2027-07-01;Manda a entrega para amanhã cedo, pagamento no pix.
+V0158;2027-07-01;Mercado Boa Praça;PJ;2817,31;Boleto;2027-07-15;;Manda a entrega para amanhã cedo, pagamento no boleto.
+V0159;2027-07-02;Mercearia Dona Lu;PJ;5718,53;Pix;2027-07-02;2027-07-02;Pode repetir o pedido da semana passada? Pago no pix.
+V0160;2027-07-02;Padaria Trigo Bom;PJ;1500,84;Boleto;2027-07-09;;Preciso reforçar o estoque de bebidas. Fecha no boleto?
+V0161;2027-07-03;Paulo F.;PF;152,76;Pix;2027-07-03;2027-07-03;Vocês entregam hoje? Pago no pix.
+V0162;2027-07-03;Pizzaria Forno Alto;PJ;5392,33;Boleto;2027-07-17;;Pode repetir o pedido da semana passada? Pago no boleto.

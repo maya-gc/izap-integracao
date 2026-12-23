@@ -1,0 +1,325 @@
+﻿id;data;cliente;tipo;valor;meio;vencimento;pago_em;mensagem_whatsapp
+V0001;2027-04-01;Bruno L.;PF;709,29;Cartão;2027-05-01;2027-05-01;Pode confirmar meu procedimento? Vai ser no cartão.
+V0002;2027-04-01;Célia R.;PF;798,8;Pix;2027-04-01;2027-04-01;Tem horário na quinta? Prefiro pagar no pix.
+V0003;2027-04-01;Diego A.;PF;559,93;Pix;2027-04-01;2027-04-01;Quero marcar a consulta de retorno. Pago no pix.
+V0004;2027-04-01;Júlia D.;PF;206,96;Pix;2027-04-01;2027-04-01;Quero marcar a consulta de retorno. Pago no pix.
+V0005;2027-04-02;Bruno L.;PF;1135,2;Pix;2027-04-02;2027-04-02;Tem horário na quinta? Prefiro pagar no pix.
+V0006;2027-04-02;Célia R.;PF;1084,88;Pix;2027-04-02;2027-04-02;Pode confirmar meu procedimento? Vai ser no pix.
+V0007;2027-04-02;Elisa T.;PF;1070,03;Cartão;2027-05-02;2027-05-02;Tem horário na quinta? Prefiro pagar no cartão.
+V0008;2027-04-02;Célia R.;PF;1086,55;Pix;2027-04-02;2027-04-02;Tem horário na quinta? Prefiro pagar no pix.
+V0009;2027-04-03;Elisa T.;PF;697,61;Pix;2027-04-03;2027-04-03;Tem horário na quinta? Prefiro pagar no pix.
+V0010;2027-04-03;Bruno L.;PF;1039,54;Cartão;2027-05-03;2027-05-03;Quero marcar a consulta de retorno. Pago no cartão.
+V0011;2027-04-03;Fábio N.;PF;596,44;Pix;2027-04-03;2027-04-03;Tem horário na quinta? Prefiro pagar no pix.
+V0012;2027-04-03;Fábio N.;PF;953,52;Pix;2027-04-03;2027-04-03;Tem horário na quinta? Prefiro pagar no pix.
+V0013;2027-04-05;Igor B.;PF;349,7;Cartão;2027-05-05;2027-05-05;Quero marcar a consulta de retorno. Pago no cartão.
+V0014;2027-04-05;Elisa T.;PF;364,06;Cartão;2027-05-05;2027-05-05;Pode confirmar meu procedimento? Vai ser no cartão.
+V0015;2027-04-05;Igor B.;PF;210,12;Pix;2027-04-05;2027-04-05;Quero marcar a consulta de retorno. Pago no pix.
+V0016;2027-04-05;Ana P.;PF;834,4;Boleto;2027-04-19;2027-04-19;Tem horário na quinta? Prefiro pagar no boleto.
+V0017;2027-04-06;Bruno L.;PF;1014,37;Cartão;2027-05-06;2027-05-06;Pode confirmar meu procedimento? Vai ser no cartão.
+V0018;2027-04-06;Helena V.;PF;708,32;Cartão;2027-05-06;2027-05-06;Tem horário na quinta? Prefiro pagar no cartão.
+V0019;2027-04-06;Júlia D.;PF;830,9;Pix;2027-04-06;2027-04-06;Quero marcar a consulta de retorno. Pago no pix.
+V0020;2027-04-06;Helena V.;PF;465,53;Cartão;2027-05-06;2027-05-06;Quero marcar a consulta de retorno. Pago no cartão.
+V0021;2027-04-07;Diego A.;PF;574,9;Boleto;2027-04-21;2027-04-21;Pode confirmar meu procedimento? Vai ser no boleto.
+V0022;2027-04-07;Elisa T.;PF;984,62;Pix;2027-04-07;2027-04-07;Pode confirmar meu procedimento? Vai ser no pix.
+V0023;2027-04-07;Igor B.;PF;183,45;Cartão;2027-05-07;2027-05-07;Tem horário na quinta? Prefiro pagar no cartão.
+V0024;2027-04-07;Fábio N.;PF;262,74;Cartão;2027-05-07;2027-05-07;Tem horário na quinta? Prefiro pagar no cartão.
+V0025;2027-04-08;Diego A.;PF;780,43;Cartão;2027-05-08;2027-05-08;Quero marcar a consulta de retorno. Pago no cartão.
+V0026;2027-04-08;Elisa T.;PF;768,71;Cartão;2027-05-08;2027-05-08;Tem horário na quinta? Prefiro pagar no cartão.
+V0027;2027-04-08;Bruno L.;PF;921,13;Pix;2027-04-08;2027-04-08;Quero marcar a consulta de retorno. Pago no pix.
+V0028;2027-04-08;Igor B.;PF;617,52;Cartão;2027-05-08;2027-05-08;Tem horário na quinta? Prefiro pagar no cartão.
+V0029;2027-04-09;Igor B.;PF;895,19;Cartão;2027-05-09;2027-05-09;Pode confirmar meu procedimento? Vai ser no cartão.
+V0030;2027-04-09;Gabriela C.;PF;568,13;Pix;2027-04-09;2027-04-09;Pode confirmar meu procedimento? Vai ser no pix.
+V0031;2027-04-09;Bruno L.;PF;945,67;Pix;2027-04-09;2027-04-09;Tem horário na quinta? Prefiro pagar no pix.
+V0032;2027-04-09;Júlia D.;PF;684,39;Cartão;2027-05-09;2027-05-09;Pode confirmar meu procedimento? Vai ser no cartão.
+V0033;2027-04-10;Bruno L.;PF;1043,69;Cartão;2027-05-10;2027-05-10;Quero marcar a consulta de retorno. Pago no cartão.
+V0034;2027-04-10;Gabriela C.;PF;1009,04;Pix;2027-04-10;2027-04-10;Quero marcar a consulta de retorno. Pago no pix.
+V0035;2027-04-10;Bruno L.;PF;1056,52;Pix;2027-04-10;2027-04-10;Quero marcar a consulta de retorno. Pago no pix.
+V0036;2027-04-10;Elisa T.;PF;1119,66;Cartão;2027-05-10;2027-05-10;Quero marcar a consulta de retorno. Pago no cartão.
+V0037;2027-04-12;Ana P.;PF;330,33;Cartão;2027-05-12;2027-05-12;Pode confirmar meu procedimento? Vai ser no cartão.
+V0038;2027-04-12;Helena V.;PF;414,57;Boleto;2027-04-26;2027-04-26;Quero marcar a consulta de retorno. Pago no boleto.
+V0039;2027-04-12;Gabriela C.;PF;879,17;Pix;2027-04-12;2027-04-12;Tem horário na quinta? Prefiro pagar no pix.
+V0040;2027-04-12;Helena V.;PF;496,4;Cartão;2027-05-12;2027-05-12;Tem horário na quinta? Prefiro pagar no cartão.
+V0041;2027-04-13;Diego A.;PF;1118,82;Cartão;2027-05-13;2027-05-13;Tem horário na quinta? Prefiro pagar no cartão.
+V0042;2027-04-13;Júlia D.;PF;367,05;Cartão;2027-05-13;2027-05-13;Tem horário na quinta? Prefiro pagar no cartão.
+V0043;2027-04-13;Igor B.;PF;541,64;Pix;2027-04-13;2027-04-13;Quero marcar a consulta de retorno. Pago no pix.
+V0044;2027-04-13;Júlia D.;PF;334,94;Pix;2027-04-13;2027-04-13;Tem horário na quinta? Prefiro pagar no pix.
+V0045;2027-04-14;Helena V.;PF;988,58;Pix;2027-04-14;2027-04-14;Pode confirmar meu procedimento? Vai ser no pix.
+V0046;2027-04-14;Igor B.;PF;528,51;Boleto;2027-04-28;2027-04-28;Pode confirmar meu procedimento? Vai ser no boleto.
+V0047;2027-04-14;Elisa T.;PF;217,35;Pix;2027-04-14;2027-04-14;Tem horário na quinta? Prefiro pagar no pix.
+V0048;2027-04-14;Igor B.;PF;485,82;Pix;2027-04-14;2027-04-14;Tem horário na quinta? Prefiro pagar no pix.
+V0049;2027-04-15;Elisa T.;PF;680,09;Cartão;2027-05-15;2027-05-15;Tem horário na quinta? Prefiro pagar no cartão.
+V0050;2027-04-15;Fábio N.;PF;498,21;Pix;2027-04-15;2027-04-15;Pode confirmar meu procedimento? Vai ser no pix.
+V0051;2027-04-15;Diego A.;PF;748,09;Cartão;2027-05-15;2027-05-15;Quero marcar a consulta de retorno. Pago no cartão.
+V0052;2027-04-15;Fábio N.;PF;1033,52;Boleto;2027-04-29;2027-04-29;Tem horário na quinta? Prefiro pagar no boleto.
+V0053;2027-04-16;Ana P.;PF;1127,93;Cartão;2027-05-16;2027-05-16;Quero marcar a consulta de retorno. Pago no cartão.
+V0054;2027-04-16;Igor B.;PF;301,01;Pix;2027-04-16;2027-04-16;Tem horário na quinta? Prefiro pagar no pix.
+V0055;2027-04-16;Elisa T.;PF;756,95;Cartão;2027-05-16;2027-05-16;Tem horário na quinta? Prefiro pagar no cartão.
+V0056;2027-04-16;Gabriela C.;PF;556,18;Pix;2027-04-16;2027-04-16;Tem horário na quinta? Prefiro pagar no pix.
+V0057;2027-04-17;Célia R.;PF;895,25;Boleto;2027-05-01;2027-05-01;Tem horário na quinta? Prefiro pagar no boleto.
+V0058;2027-04-17;Igor B.;PF;621,76;Pix;2027-04-17;2027-04-17;Pode confirmar meu procedimento? Vai ser no pix.
+V0059;2027-04-17;Célia R.;PF;782,78;Cartão;2027-05-17;2027-05-17;Quero marcar a consulta de retorno. Pago no cartão.
+V0060;2027-04-17;Igor B.;PF;1142,49;Cartão;2027-05-17;2027-05-17;Tem horário na quinta? Prefiro pagar no cartão.
+V0061;2027-04-19;Igor B.;PF;390,18;Cartão;2027-05-19;2027-05-19;Quero marcar a consulta de retorno. Pago no cartão.
+V0062;2027-04-19;Gabriela C.;PF;371,62;Pix;2027-04-19;2027-04-19;Pode confirmar meu procedimento? Vai ser no pix.
+V0063;2027-04-19;Célia R.;PF;748,59;Pix;2027-04-19;2027-04-19;Quero marcar a consulta de retorno. Pago no pix.
+V0064;2027-04-19;Ana P.;PF;760,79;Cartão;2027-05-19;2027-05-19;Pode confirmar meu procedimento? Vai ser no cartão.
+V0065;2027-04-20;Célia R.;PF;1092,54;Pix;2027-04-20;2027-04-20;Tem horário na quinta? Prefiro pagar no pix.
+V0066;2027-04-20;Gabriela C.;PF;1044,53;Cartão;2027-05-20;2027-05-20;Tem horário na quinta? Prefiro pagar no cartão.
+V0067;2027-04-20;Júlia D.;PF;247,43;Cartão;2027-05-20;2027-05-20;Tem horário na quinta? Prefiro pagar no cartão.
+V0068;2027-04-20;Fábio N.;PF;190,12;Pix;2027-04-20;2027-04-20;Tem horário na quinta? Prefiro pagar no pix.
+V0069;2027-04-21;Bruno L.;PF;938,44;Pix;2027-04-21;2027-04-21;Pode confirmar meu procedimento? Vai ser no pix.
+V0070;2027-04-21;Célia R.;PF;412,78;Pix;2027-04-21;2027-04-21;Tem horário na quinta? Prefiro pagar no pix.
+V0071;2027-04-21;Diego A.;PF;420,8;Cartão;2027-05-21;2027-05-21;Quero marcar a consulta de retorno. Pago no cartão.
+V0072;2027-04-21;Célia R.;PF;935,39;Boleto;2027-05-05;2027-05-05;Tem horário na quinta? Prefiro pagar no boleto.
+V0073;2027-04-22;Bruno L.;PF;398,12;Boleto;2027-05-06;2027-05-26;Quero marcar a consulta de retorno. Pago no boleto.
+V0074;2027-04-22;Diego A.;PF;894,12;Cartão;2027-05-22;2027-05-22;Tem horário na quinta? Prefiro pagar no cartão.
+V0075;2027-04-22;Gabriela C.;PF;1012,36;Pix;2027-04-22;2027-04-22;Tem horário na quinta? Prefiro pagar no pix.
+V0076;2027-04-22;Elisa T.;PF;939,95;Cartão;2027-05-22;2027-05-22;Tem horário na quinta? Prefiro pagar no cartão.
+V0077;2027-04-23;Helena V.;PF;741,91;Cartão;2027-05-23;2027-05-23;Tem horário na quinta? Prefiro pagar no cartão.
+V0078;2027-04-23;Fábio N.;PF;1093,04;Cartão;2027-05-23;2027-05-23;Tem horário na quinta? Prefiro pagar no cartão.
+V0079;2027-04-23;Célia R.;PF;1052,24;Pix;2027-04-23;2027-04-23;Tem horário na quinta? Prefiro pagar no pix.
+V0080;2027-04-23;Elisa T.;PF;794,61;Pix;2027-04-23;2027-04-23;Quero marcar a consulta de retorno. Pago no pix.
+V0081;2027-04-24;Célia R.;PF;704,27;Cartão;2027-05-24;2027-05-24;Quero marcar a consulta de retorno. Pago no cartão.
+V0082;2027-04-24;Helena V.;PF;194,68;Pix;2027-04-24;2027-04-24;Pode confirmar meu procedimento? Vai ser no pix.
+V0083;2027-04-24;Fábio N.;PF;702,01;Boleto;2027-05-08;2027-05-08;Tem horário na quinta? Prefiro pagar no boleto.
+V0084;2027-04-24;Fábio N.;PF;484,85;Pix;2027-04-24;2027-04-24;Tem horário na quinta? Prefiro pagar no pix.
+V0085;2027-04-26;Igor B.;PF;980,75;Cartão;2027-05-26;2027-05-26;Pode confirmar meu procedimento? Vai ser no cartão.
+V0086;2027-04-26;Igor B.;PF;180,37;Pix;2027-04-26;2027-04-26;Pode confirmar meu procedimento? Vai ser no pix.
+V0087;2027-04-26;Ana P.;PF;1082,81;Cartão;2027-05-26;2027-05-26;Pode confirmar meu procedimento? Vai ser no cartão.
+V0088;2027-04-26;Igor B.;PF;845,24;Boleto;2027-05-10;2027-05-10;Pode confirmar meu procedimento? Vai ser no boleto.
+V0089;2027-04-27;Bruno L.;PF;431,76;Pix;2027-04-27;2027-04-27;Tem horário na quinta? Prefiro pagar no pix.
+V0090;2027-04-27;Gabriela C.;PF;923,27;Pix;2027-04-27;2027-04-27;Pode confirmar meu procedimento? Vai ser no pix.
+V0091;2027-04-27;Igor B.;PF;270,68;Pix;2027-04-27;2027-04-27;Quero marcar a consulta de retorno. Pago no pix.
+V0092;2027-04-27;Fábio N.;PF;988,24;Cartão;2027-05-27;2027-05-27;Tem horário na quinta? Prefiro pagar no cartão.
+V0093;2027-04-28;Fábio N.;PF;970,36;Cartão;2027-05-28;2027-05-28;Pode confirmar meu procedimento? Vai ser no cartão.
+V0094;2027-04-28;Bruno L.;PF;1000,84;Cartão;2027-05-28;2027-05-28;Pode confirmar meu procedimento? Vai ser no cartão.
+V0095;2027-04-28;Célia R.;PF;456,41;Cartão;2027-05-28;2027-05-28;Quero marcar a consulta de retorno. Pago no cartão.
+V0096;2027-04-28;Igor B.;PF;811,87;Cartão;2027-05-28;2027-05-28;Pode confirmar meu procedimento? Vai ser no cartão.
+V0097;2027-04-29;Gabriela C.;PF;591,05;Cartão;2027-05-29;2027-05-29;Pode confirmar meu procedimento? Vai ser no cartão.
+V0098;2027-04-29;Júlia D.;PF;906,8;Cartão;2027-05-29;2027-05-29;Quero marcar a consulta de retorno. Pago no cartão.
+V0099;2027-04-29;Elisa T.;PF;447,83;Boleto;2027-05-13;2027-05-18;Quero marcar a consulta de retorno. Pago no boleto.
+V0100;2027-04-29;Ana P.;PF;294,28;Pix;2027-04-29;2027-04-29;Pode confirmar meu procedimento? Vai ser no pix.
+V0101;2027-04-30;Elisa T.;PF;458,1;Pix;2027-04-30;2027-04-30;Quero marcar a consulta de retorno. Pago no pix.
+V0102;2027-04-30;Bruno L.;PF;1057,03;Pix;2027-04-30;2027-04-30;Quero marcar a consulta de retorno. Pago no pix.
+V0103;2027-04-30;Júlia D.;PF;637,79;Cartão;2027-05-30;2027-05-30;Pode confirmar meu procedimento? Vai ser no cartão.
+V0104;2027-04-30;Fábio N.;PF;189,4;Pix;2027-04-30;2027-04-30;Pode confirmar meu procedimento? Vai ser no pix.
+V0105;2027-05-01;Diego A.;PF;286,33;Boleto;2027-05-15;2027-05-15;Tem horário na quinta? Prefiro pagar no boleto.
+V0106;2027-05-01;Júlia D.;PF;917,39;Pix;2027-05-01;2027-05-01;Tem horário na quinta? Prefiro pagar no pix.
+V0107;2027-05-01;Bruno L.;PF;966,11;Pix;2027-05-01;2027-05-01;Quero marcar a consulta de retorno. Pago no pix.
+V0108;2027-05-01;Célia R.;PF;1061,8;Pix;2027-05-01;2027-05-01;Quero marcar a consulta de retorno. Pago no pix.
+V0109;2027-05-03;Igor B.;PF;960,0;Pix;2027-05-03;2027-05-03;Quero marcar a consulta de retorno. Pago no pix.
+V0110;2027-05-03;Bruno L.;PF;188,95;Cartão;2027-06-02;2027-06-02;Tem horário na quinta? Prefiro pagar no cartão.
+V0111;2027-05-03;Célia R.;PF;331,84;Pix;2027-05-03;2027-05-03;Tem horário na quinta? Prefiro pagar no pix.
+V0112;2027-05-03;Célia R.;PF;248,21;Pix;2027-05-03;2027-05-03;Quero marcar a consulta de retorno. Pago no pix.
+V0113;2027-05-04;Bruno L.;PF;669,99;Pix;2027-05-04;2027-05-04;Quero marcar a consulta de retorno. Pago no pix.
+V0114;2027-05-04;Bruno L.;PF;999,86;Cartão;2027-06-03;2027-06-03;Tem horário na quinta? Prefiro pagar no cartão.
+V0115;2027-05-04;Júlia D.;PF;706,67;Pix;2027-05-04;2027-05-04;Pode confirmar meu procedimento? Vai ser no pix.
+V0116;2027-05-04;Elisa T.;PF;504,84;Boleto;2027-05-18;2027-05-20;Tem horário na quinta? Prefiro pagar no boleto.
+V0117;2027-05-05;Elisa T.;PF;357,14;Boleto;2027-05-19;2027-05-19;Pode confirmar meu procedimento? Vai ser no boleto.
+V0118;2027-05-05;Elisa T.;PF;531,65;Pix;2027-05-05;2027-05-05;Quero marcar a consulta de retorno. Pago no pix.
+V0119;2027-05-05;Diego A.;PF;612,3;Pix;2027-05-05;2027-05-05;Quero marcar a consulta de retorno. Pago no pix.
+V0120;2027-05-05;Diego A.;PF;182,74;Pix;2027-05-05;2027-05-05;Pode confirmar meu procedimento? Vai ser no pix.
+V0121;2027-05-06;Célia R.;PF;467,68;Pix;2027-05-06;2027-05-06;Quero marcar a consulta de retorno. Pago no pix.
+V0122;2027-05-06;Fábio N.;PF;603,11;Boleto;2027-05-20;2027-05-20;Pode confirmar meu procedimento? Vai ser no boleto.
+V0123;2027-05-06;Ana P.;PF;363,62;Pix;2027-05-06;2027-05-06;Tem horário na quinta? Prefiro pagar no pix.
+V0124;2027-05-06;Bruno L.;PF;883,07;Cartão;2027-06-05;2027-06-05;Quero marcar a consulta de retorno. Pago no cartão.
+V0125;2027-05-07;Fábio N.;PF;999,02;Cartão;2027-06-06;2027-06-06;Tem horário na quinta? Prefiro pagar no cartão.
+V0126;2027-05-07;Ana P.;PF;497,14;Pix;2027-05-07;2027-05-07;Pode confirmar meu procedimento? Vai ser no pix.
+V0127;2027-05-07;Bruno L.;PF;1098,29;Cartão;2027-06-06;2027-06-06;Quero marcar a consulta de retorno. Pago no cartão.
+V0128;2027-05-07;Fábio N.;PF;342,43;Cartão;2027-06-06;2027-06-06;Tem horário na quinta? Prefiro pagar no cartão.
+V0129;2027-05-08;Diego A.;PF;278,49;Pix;2027-05-08;2027-05-08;Quero marcar a consulta de retorno. Pago no pix.
+V0130;2027-05-08;Célia R.;PF;794,53;Cartão;2027-06-07;2027-06-07;Pode confirmar meu procedimento? Vai ser no cartão.
+V0131;2027-05-08;Júlia D.;PF;233,3;Boleto;2027-05-22;2027-05-22;Tem horário na quinta? Prefiro pagar no boleto.
+V0132;2027-05-08;Helena V.;PF;606,0;Cartão;2027-06-07;2027-06-07;Quero marcar a consulta de retorno. Pago no cartão.
+V0133;2027-05-10;Júlia D.;PF;1134,73;Cartão;2027-06-09;2027-06-09;Pode confirmar meu procedimento? Vai ser no cartão.
+V0134;2027-05-10;Fábio N.;PF;647,42;Boleto;2027-05-24;2027-05-24;Tem horário na quinta? Prefiro pagar no boleto.
+V0135;2027-05-10;Júlia D.;PF;398,27;Boleto;2027-05-24;2027-06-02;Quero marcar a consulta de retorno. Pago no boleto.
+V0136;2027-05-10;Célia R.;PF;514,39;Cartão;2027-06-09;2027-06-09;Pode confirmar meu procedimento? Vai ser no cartão.
+V0137;2027-05-11;Fábio N.;PF;615,35;Pix;2027-05-11;2027-05-11;Tem horário na quinta? Prefiro pagar no pix.
+V0138;2027-05-11;Diego A.;PF;458,37;Pix;2027-05-11;2027-05-11;Pode confirmar meu procedimento? Vai ser no pix.
+V0139;2027-05-11;Helena V.;PF;1090,53;Boleto;2027-05-25;2027-05-25;Pode confirmar meu procedimento? Vai ser no boleto.
+V0140;2027-05-11;Bruno L.;PF;970,28;Pix;2027-05-11;2027-05-11;Quero marcar a consulta de retorno. Pago no pix.
+V0141;2027-05-12;Igor B.;PF;682,09;Pix;2027-05-12;2027-05-12;Pode confirmar meu procedimento? Vai ser no pix.
+V0142;2027-05-12;Fábio N.;PF;976,5;Pix;2027-05-12;2027-05-12;Pode confirmar meu procedimento? Vai ser no pix.
+V0143;2027-05-12;Bruno L.;PF;377,35;Pix;2027-05-12;2027-05-12;Pode confirmar meu procedimento? Vai ser no pix.
+V0144;2027-05-12;Elisa T.;PF;428,44;Cartão;2027-06-11;2027-06-11;Tem horário na quinta? Prefiro pagar no cartão.
+V0145;2027-05-13;Bruno L.;PF;650,57;Boleto;2027-05-27;2027-05-27;Pode confirmar meu procedimento? Vai ser no boleto.
+V0146;2027-05-13;Célia R.;PF;463,88;Pix;2027-05-13;2027-05-13;Pode confirmar meu procedimento? Vai ser no pix.
+V0147;2027-05-13;Ana P.;PF;914,64;Cartão;2027-06-12;2027-06-12;Tem horário na quinta? Prefiro pagar no cartão.
+V0148;2027-05-13;Helena V.;PF;894,52;Pix;2027-05-13;2027-05-13;Quero marcar a consulta de retorno. Pago no pix.
+V0149;2027-05-14;Fábio N.;PF;604,77;Cartão;2027-06-13;2027-06-13;Tem horário na quinta? Prefiro pagar no cartão.
+V0150;2027-05-14;Gabriela C.;PF;711,5;Pix;2027-05-14;2027-05-14;Tem horário na quinta? Prefiro pagar no pix.
+V0151;2027-05-14;Igor B.;PF;885,25;Pix;2027-05-14;2027-05-14;Pode confirmar meu procedimento? Vai ser no pix.
+V0152;2027-05-14;Helena V.;PF;806,8;Pix;2027-05-14;2027-05-14;Quero marcar a consulta de retorno. Pago no pix.
+V0153;2027-05-15;Elisa T.;PF;1042,64;Cartão;2027-06-14;2027-06-14;Tem horário na quinta? Prefiro pagar no cartão.
+V0154;2027-05-15;Helena V.;PF;302,46;Cartão;2027-06-14;2027-06-14;Pode confirmar meu procedimento? Vai ser no cartão.
+V0155;2027-05-15;Igor B.;PF;930,94;Pix;2027-05-15;2027-05-15;Tem horário na quinta? Prefiro pagar no pix.
+V0156;2027-05-15;Bruno L.;PF;809,74;Cartão;2027-06-14;2027-06-14;Tem horário na quinta? Prefiro pagar no cartão.
+V0157;2027-05-17;Helena V.;PF;415,73;Boleto;2027-05-31;2027-05-31;Quero marcar a consulta de retorno. Pago no boleto.
+V0158;2027-05-17;Helena V.;PF;709,12;Pix;2027-05-17;2027-05-17;Tem horário na quinta? Prefiro pagar no pix.
+V0159;2027-05-17;Célia R.;PF;633,11;Cartão;2027-06-16;2027-06-16;Pode confirmar meu procedimento? Vai ser no cartão.
+V0160;2027-05-17;Diego A.;PF;813,9;Pix;2027-05-17;2027-05-17;Quero marcar a consulta de retorno. Pago no pix.
+V0161;2027-05-18;Elisa T.;PF;501,75;Cartão;2027-06-17;2027-06-17;Quero marcar a consulta de retorno. Pago no cartão.
+V0162;2027-05-18;Helena V.;PF;430,92;Pix;2027-05-18;2027-05-18;Quero marcar a consulta de retorno. Pago no pix.
+V0163;2027-05-18;Célia R.;PF;869,41;Pix;2027-05-18;2027-05-18;Quero marcar a consulta de retorno. Pago no pix.
+V0164;2027-05-18;Ana P.;PF;913,53;Cartão;2027-06-17;2027-06-17;Tem horário na quinta? Prefiro pagar no cartão.
+V0165;2027-05-19;Bruno L.;PF;1120,23;Cartão;2027-06-18;2027-06-18;Pode confirmar meu procedimento? Vai ser no cartão.
+V0166;2027-05-19;Helena V.;PF;622,21;Cartão;2027-06-18;2027-06-18;Pode confirmar meu procedimento? Vai ser no cartão.
+V0167;2027-05-19;Célia R.;PF;440,97;Pix;2027-05-19;2027-05-19;Pode confirmar meu procedimento? Vai ser no pix.
+V0168;2027-05-19;Gabriela C.;PF;275,51;Boleto;2027-06-02;2027-06-04;Tem horário na quinta? Prefiro pagar no boleto.
+V0169;2027-05-20;Fábio N.;PF;491,3;Pix;2027-05-20;2027-05-20;Quero marcar a consulta de retorno. Pago no pix.
+V0170;2027-05-20;Igor B.;PF;339,34;Boleto;2027-06-03;2027-06-03;Quero marcar a consulta de retorno. Pago no boleto.
+V0171;2027-05-20;Fábio N.;PF;358,34;Cartão;2027-06-19;2027-06-19;Tem horário na quinta? Prefiro pagar no cartão.
+V0172;2027-05-20;Célia R.;PF;922,65;Pix;2027-05-20;2027-05-20;Pode confirmar meu procedimento? Vai ser no pix.
+V0173;2027-05-21;Júlia D.;PF;642,85;Pix;2027-05-21;2027-05-21;Pode confirmar meu procedimento? Vai ser no pix.
+V0174;2027-05-21;Diego A.;PF;642,23;Pix;2027-05-21;2027-05-21;Quero marcar a consulta de retorno. Pago no pix.
+V0175;2027-05-21;Igor B.;PF;515,26;Boleto;2027-06-04;2027-06-04;Tem horário na quinta? Prefiro pagar no boleto.
+V0176;2027-05-21;Célia R.;PF;207,41;Cartão;2027-06-20;2027-06-20;Tem horário na quinta? Prefiro pagar no cartão.
+V0177;2027-05-22;Bruno L.;PF;361,89;Pix;2027-05-22;2027-05-22;Pode confirmar meu procedimento? Vai ser no pix.
+V0178;2027-05-22;Fábio N.;PF;729,4;Cartão;2027-06-21;2027-06-21;Tem horário na quinta? Prefiro pagar no cartão.
+V0179;2027-05-22;Helena V.;PF;555,08;Cartão;2027-06-21;2027-06-21;Tem horário na quinta? Prefiro pagar no cartão.
+V0180;2027-05-22;Gabriela C.;PF;423,28;Pix;2027-05-22;2027-05-22;Quero marcar a consulta de retorno. Pago no pix.
+V0181;2027-05-24;Gabriela C.;PF;829,96;Pix;2027-05-24;2027-05-24;Quero marcar a consulta de retorno. Pago no pix.
+V0182;2027-05-24;Elisa T.;PF;437,15;Cartão;2027-06-23;2027-06-23;Pode confirmar meu procedimento? Vai ser no cartão.
+V0183;2027-05-24;Ana P.;PF;898,54;Cartão;2027-06-23;2027-06-23;Tem horário na quinta? Prefiro pagar no cartão.
+V0184;2027-05-24;Diego A.;PF;1135,84;Boleto;2027-06-07;2027-06-07;Pode confirmar meu procedimento? Vai ser no boleto.
+V0185;2027-05-25;Elisa T.;PF;832,17;Cartão;2027-06-24;2027-06-24;Tem horário na quinta? Prefiro pagar no cartão.
+V0186;2027-05-25;Célia R.;PF;396,58;Cartão;2027-06-24;2027-06-24;Quero marcar a consulta de retorno. Pago no cartão.
+V0187;2027-05-25;Ana P.;PF;1096,3;Boleto;2027-06-08;2027-06-08;Quero marcar a consulta de retorno. Pago no boleto.
+V0188;2027-05-25;Elisa T.;PF;451,69;Cartão;2027-06-24;2027-06-24;Tem horário na quinta? Prefiro pagar no cartão.
+V0189;2027-05-26;Fábio N.;PF;400,18;Boleto;2027-06-09;2027-06-09;Tem horário na quinta? Prefiro pagar no boleto.
+V0190;2027-05-26;Célia R.;PF;968,48;Pix;2027-05-26;2027-05-26;Quero marcar a consulta de retorno. Pago no pix.
+V0191;2027-05-26;Bruno L.;PF;932,96;Cartão;2027-06-25;2027-06-25;Pode confirmar meu procedimento? Vai ser no cartão.
+V0192;2027-05-26;Célia R.;PF;674,17;Pix;2027-05-26;2027-05-26;Pode confirmar meu procedimento? Vai ser no pix.
+V0193;2027-05-27;Igor B.;PF;719,92;Cartão;2027-06-26;2027-06-26;Pode confirmar meu procedimento? Vai ser no cartão.
+V0194;2027-05-27;Júlia D.;PF;552,2;Pix;2027-05-27;2027-05-27;Pode confirmar meu procedimento? Vai ser no pix.
+V0195;2027-05-27;Célia R.;PF;1126,17;Cartão;2027-06-26;2027-06-26;Tem horário na quinta? Prefiro pagar no cartão.
+V0196;2027-05-27;Elisa T.;PF;418,37;Pix;2027-05-27;2027-05-27;Tem horário na quinta? Prefiro pagar no pix.
+V0197;2027-05-28;Helena V.;PF;384,7;Cartão;2027-06-27;2027-06-27;Pode confirmar meu procedimento? Vai ser no cartão.
+V0198;2027-05-28;Fábio N.;PF;1107,31;Cartão;2027-06-27;2027-06-27;Quero marcar a consulta de retorno. Pago no cartão.
+V0199;2027-05-28;Elisa T.;PF;644,36;Cartão;2027-06-27;2027-06-27;Quero marcar a consulta de retorno. Pago no cartão.
+V0200;2027-05-28;Bruno L.;PF;705,09;Cartão;2027-06-27;2027-06-27;Tem horário na quinta? Prefiro pagar no cartão.
+V0201;2027-05-29;Elisa T.;PF;990,7;Pix;2027-05-29;2027-05-29;Tem horário na quinta? Prefiro pagar no pix.
+V0202;2027-05-29;Gabriela C.;PF;576,91;Pix;2027-05-29;2027-05-29;Pode confirmar meu procedimento? Vai ser no pix.
+V0203;2027-05-29;Gabriela C.;PF;1028,14;Pix;2027-05-29;2027-05-29;Pode confirmar meu procedimento? Vai ser no pix.
+V0204;2027-05-29;Igor B.;PF;1027,24;Cartão;2027-06-28;2027-06-28;Quero marcar a consulta de retorno. Pago no cartão.
+V0205;2027-05-31;Elisa T.;PF;604,14;Cartão;2027-06-30;2027-06-30;Tem horário na quinta? Prefiro pagar no cartão.
+V0206;2027-05-31;Igor B.;PF;402,13;Pix;2027-05-31;2027-05-31;Tem horário na quinta? Prefiro pagar no pix.
+V0207;2027-05-31;Helena V.;PF;734,81;Cartão;2027-06-30;2027-06-30;Quero marcar a consulta de retorno. Pago no cartão.
+V0208;2027-05-31;Fábio N.;PF;959,59;Cartão;2027-06-30;2027-06-30;Quero marcar a consulta de retorno. Pago no cartão.
+V0209;2027-06-01;Júlia D.;PF;1084,21;Pix;2027-06-01;2027-06-01;Pode confirmar meu procedimento? Vai ser no pix.
+V0210;2027-06-01;Diego A.;PF;679,92;Cartão;2027-07-01;2027-07-01;Pode confirmar meu procedimento? Vai ser no cartão.
+V0211;2027-06-01;Igor B.;PF;702,54;Boleto;2027-06-15;2027-06-15;Pode confirmar meu procedimento? Vai ser no boleto.
+V0212;2027-06-01;Helena V.;PF;416,16;Pix;2027-06-01;2027-06-01;Tem horário na quinta? Prefiro pagar no pix.
+V0213;2027-06-02;Bruno L.;PF;832,42;Pix;2027-06-02;2027-06-02;Quero marcar a consulta de retorno. Pago no pix.
+V0214;2027-06-02;Gabriela C.;PF;233,01;Cartão;2027-07-02;2027-07-02;Quero marcar a consulta de retorno. Pago no cartão.
+V0215;2027-06-02;Gabriela C.;PF;602,63;Boleto;2027-06-16;2027-06-16;Quero marcar a consulta de retorno. Pago no boleto.
+V0216;2027-06-02;Célia R.;PF;573,26;Cartão;2027-07-02;2027-07-02;Quero marcar a consulta de retorno. Pago no cartão.
+V0217;2027-06-03;Júlia D.;PF;265,89;Pix;2027-06-03;2027-06-03;Quero marcar a consulta de retorno. Pago no pix.
+V0218;2027-06-03;Helena V.;PF;831,8;Cartão;2027-07-03;2027-07-03;Tem horário na quinta? Prefiro pagar no cartão.
+V0219;2027-06-03;Bruno L.;PF;596,66;Pix;2027-06-03;2027-06-03;Quero marcar a consulta de retorno. Pago no pix.
+V0220;2027-06-03;Fábio N.;PF;698,92;Cartão;2027-07-03;2027-07-03;Quero marcar a consulta de retorno. Pago no cartão.
+V0221;2027-06-04;Fábio N.;PF;651,68;Cartão;2027-07-04;2027-07-04;Quero marcar a consulta de retorno. Pago no cartão.
+V0222;2027-06-04;Bruno L.;PF;1038,74;Cartão;2027-07-04;2027-07-04;Quero marcar a consulta de retorno. Pago no cartão.
+V0223;2027-06-04;Fábio N.;PF;1062,95;Cartão;2027-07-04;2027-07-04;Pode confirmar meu procedimento? Vai ser no cartão.
+V0224;2027-06-04;Diego A.;PF;710,15;Pix;2027-06-04;2027-06-04;Pode confirmar meu procedimento? Vai ser no pix.
+V0225;2027-06-05;Célia R.;PF;296,37;Cartão;2027-07-05;;Tem horário na quinta? Prefiro pagar no cartão.
+V0226;2027-06-05;Igor B.;PF;314,55;Cartão;2027-07-05;;Tem horário na quinta? Prefiro pagar no cartão.
+V0227;2027-06-05;Elisa T.;PF;1127,77;Pix;2027-06-05;2027-06-05;Pode confirmar meu procedimento? Vai ser no pix.
+V0228;2027-06-05;Bruno L.;PF;572,07;Cartão;2027-07-05;;Quero marcar a consulta de retorno. Pago no cartão.
+V0229;2027-06-07;Bruno L.;PF;1007,96;Cartão;2027-07-07;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0230;2027-06-07;Igor B.;PF;1064,76;Pix;2027-06-07;2027-06-07;Pode confirmar meu procedimento? Vai ser no pix.
+V0231;2027-06-07;Elisa T.;PF;869,97;Pix;2027-06-07;2027-06-07;Tem horário na quinta? Prefiro pagar no pix.
+V0232;2027-06-07;Fábio N.;PF;602,43;Pix;2027-06-07;2027-06-07;Tem horário na quinta? Prefiro pagar no pix.
+V0233;2027-06-08;Célia R.;PF;1146,58;Cartão;2027-07-08;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0234;2027-06-08;Helena V.;PF;394,27;Pix;2027-06-08;2027-06-08;Quero marcar a consulta de retorno. Pago no pix.
+V0235;2027-06-08;Célia R.;PF;535,9;Pix;2027-06-08;2027-06-08;Quero marcar a consulta de retorno. Pago no pix.
+V0236;2027-06-08;Igor B.;PF;933,75;Cartão;2027-07-08;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0237;2027-06-09;Diego A.;PF;1139,04;Cartão;2027-07-09;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0238;2027-06-09;Gabriela C.;PF;217,37;Pix;2027-06-09;2027-06-09;Tem horário na quinta? Prefiro pagar no pix.
+V0239;2027-06-09;Bruno L.;PF;517,41;Cartão;2027-07-09;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0240;2027-06-09;Igor B.;PF;186,13;Cartão;2027-07-09;;Tem horário na quinta? Prefiro pagar no cartão.
+V0241;2027-06-10;Elisa T.;PF;969,65;Cartão;2027-07-10;;Tem horário na quinta? Prefiro pagar no cartão.
+V0242;2027-06-10;Gabriela C.;PF;971,53;Boleto;2027-06-24;2027-06-24;Tem horário na quinta? Prefiro pagar no boleto.
+V0243;2027-06-10;Júlia D.;PF;1086,99;Pix;2027-06-10;2027-06-10;Pode confirmar meu procedimento? Vai ser no pix.
+V0244;2027-06-10;Fábio N.;PF;746,53;Cartão;2027-07-10;;Tem horário na quinta? Prefiro pagar no cartão.
+V0245;2027-06-11;Bruno L.;PF;713,48;Boleto;2027-06-25;;Pode confirmar meu procedimento? Vai ser no boleto.
+V0246;2027-06-11;Elisa T.;PF;611,1;Cartão;2027-07-11;;Tem horário na quinta? Prefiro pagar no cartão.
+V0247;2027-06-11;Júlia D.;PF;424,63;Boleto;2027-06-25;2027-06-25;Tem horário na quinta? Prefiro pagar no boleto.
+V0248;2027-06-11;Ana P.;PF;348,47;Cartão;2027-07-11;;Tem horário na quinta? Prefiro pagar no cartão.
+V0249;2027-06-12;Diego A.;PF;1070,47;Pix;2027-06-12;2027-06-12;Tem horário na quinta? Prefiro pagar no pix.
+V0250;2027-06-12;Gabriela C.;PF;573,85;Cartão;2027-07-12;;Tem horário na quinta? Prefiro pagar no cartão.
+V0251;2027-06-12;Igor B.;PF;891,77;Cartão;2027-07-12;;Tem horário na quinta? Prefiro pagar no cartão.
+V0252;2027-06-12;Júlia D.;PF;745,78;Cartão;2027-07-12;;Quero marcar a consulta de retorno. Pago no cartão.
+V0253;2027-06-14;Júlia D.;PF;518,46;Cartão;2027-07-14;;Tem horário na quinta? Prefiro pagar no cartão.
+V0254;2027-06-14;Júlia D.;PF;366,7;Pix;2027-06-14;2027-06-14;Tem horário na quinta? Prefiro pagar no pix.
+V0255;2027-06-14;Júlia D.;PF;993,98;Cartão;2027-07-14;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0256;2027-06-14;Diego A.;PF;464,6;Cartão;2027-07-14;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0257;2027-06-15;Gabriela C.;PF;423,2;Boleto;2027-06-29;2027-06-29;Pode confirmar meu procedimento? Vai ser no boleto.
+V0258;2027-06-15;Diego A.;PF;514,31;Pix;2027-06-15;2027-06-15;Quero marcar a consulta de retorno. Pago no pix.
+V0259;2027-06-15;Júlia D.;PF;516,04;Pix;2027-06-15;2027-06-15;Tem horário na quinta? Prefiro pagar no pix.
+V0260;2027-06-15;Ana P.;PF;1070,22;Boleto;2027-06-29;2027-06-29;Pode confirmar meu procedimento? Vai ser no boleto.
+V0261;2027-06-16;Ana P.;PF;671,53;Cartão;2027-07-16;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0262;2027-06-16;Júlia D.;PF;240,7;Cartão;2027-07-16;;Tem horário na quinta? Prefiro pagar no cartão.
+V0263;2027-06-16;Ana P.;PF;491,0;Cartão;2027-07-16;;Tem horário na quinta? Prefiro pagar no cartão.
+V0264;2027-06-16;Ana P.;PF;758,83;Boleto;2027-06-30;;Tem horário na quinta? Prefiro pagar no boleto.
+V0265;2027-06-17;Fábio N.;PF;696,04;Pix;2027-06-17;2027-06-17;Pode confirmar meu procedimento? Vai ser no pix.
+V0266;2027-06-17;Helena V.;PF;302,75;Cartão;2027-07-17;;Quero marcar a consulta de retorno. Pago no cartão.
+V0267;2027-06-17;Fábio N.;PF;283,02;Cartão;2027-07-17;;Tem horário na quinta? Prefiro pagar no cartão.
+V0268;2027-06-17;Júlia D.;PF;470,63;Pix;2027-06-17;2027-06-17;Tem horário na quinta? Prefiro pagar no pix.
+V0269;2027-06-18;Júlia D.;PF;340,26;Cartão;2027-07-18;;Tem horário na quinta? Prefiro pagar no cartão.
+V0270;2027-06-18;Bruno L.;PF;948,05;Pix;2027-06-18;2027-06-18;Tem horário na quinta? Prefiro pagar no pix.
+V0271;2027-06-18;Elisa T.;PF;327,78;Pix;2027-06-18;2027-06-18;Pode confirmar meu procedimento? Vai ser no pix.
+V0272;2027-06-18;Diego A.;PF;967,2;Pix;2027-06-18;2027-06-18;Quero marcar a consulta de retorno. Pago no pix.
+V0273;2027-06-19;Célia R.;PF;1051,55;Cartão;2027-07-19;;Quero marcar a consulta de retorno. Pago no cartão.
+V0274;2027-06-19;Diego A.;PF;660,17;Cartão;2027-07-19;;Tem horário na quinta? Prefiro pagar no cartão.
+V0275;2027-06-19;Helena V.;PF;926,94;Pix;2027-06-19;2027-06-19;Tem horário na quinta? Prefiro pagar no pix.
+V0276;2027-06-19;Célia R.;PF;705,47;Cartão;2027-07-19;;Tem horário na quinta? Prefiro pagar no cartão.
+V0277;2027-06-21;Fábio N.;PF;678,31;Cartão;2027-07-21;;Tem horário na quinta? Prefiro pagar no cartão.
+V0278;2027-06-21;Fábio N.;PF;1105,12;Cartão;2027-07-21;;Tem horário na quinta? Prefiro pagar no cartão.
+V0279;2027-06-21;Bruno L.;PF;831,03;Pix;2027-06-21;2027-06-21;Quero marcar a consulta de retorno. Pago no pix.
+V0280;2027-06-21;Célia R.;PF;723,49;Boleto;2027-07-05;;Tem horário na quinta? Prefiro pagar no boleto.
+V0281;2027-06-22;Gabriela C.;PF;326,62;Cartão;2027-07-22;;Quero marcar a consulta de retorno. Pago no cartão.
+V0282;2027-06-22;Igor B.;PF;787,94;Pix;2027-06-22;2027-06-22;Quero marcar a consulta de retorno. Pago no pix.
+V0283;2027-06-22;Elisa T.;PF;421,71;Pix;2027-06-22;2027-06-22;Tem horário na quinta? Prefiro pagar no pix.
+V0284;2027-06-22;Diego A.;PF;632,04;Pix;2027-06-22;2027-06-22;Pode confirmar meu procedimento? Vai ser no pix.
+V0285;2027-06-23;Diego A.;PF;750,06;Cartão;2027-07-23;;Quero marcar a consulta de retorno. Pago no cartão.
+V0286;2027-06-23;Ana P.;PF;271,54;Cartão;2027-07-23;;Quero marcar a consulta de retorno. Pago no cartão.
+V0287;2027-06-23;Helena V.;PF;430,43;Cartão;2027-07-23;;Quero marcar a consulta de retorno. Pago no cartão.
+V0288;2027-06-23;Elisa T.;PF;994,59;Pix;2027-06-23;2027-06-23;Tem horário na quinta? Prefiro pagar no pix.
+V0289;2027-06-24;Diego A.;PF;744,98;Pix;2027-06-24;2027-06-24;Tem horário na quinta? Prefiro pagar no pix.
+V0290;2027-06-24;Helena V.;PF;693,36;Pix;2027-06-24;2027-06-24;Tem horário na quinta? Prefiro pagar no pix.
+V0291;2027-06-24;Júlia D.;PF;284,54;Cartão;2027-07-24;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0292;2027-06-24;Júlia D.;PF;433,91;Cartão;2027-07-24;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0293;2027-06-25;Bruno L.;PF;1090,89;Cartão;2027-07-25;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0294;2027-06-25;Gabriela C.;PF;1141,66;Cartão;2027-07-25;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0295;2027-06-25;Igor B.;PF;1043,9;Pix;2027-06-25;2027-06-25;Pode confirmar meu procedimento? Vai ser no pix.
+V0296;2027-06-25;Bruno L.;PF;831,52;Pix;2027-06-25;2027-06-25;Pode confirmar meu procedimento? Vai ser no pix.
+V0297;2027-06-26;Fábio N.;PF;780,54;Pix;2027-06-26;2027-06-26;Quero marcar a consulta de retorno. Pago no pix.
+V0298;2027-06-26;Gabriela C.;PF;433,93;Cartão;2027-07-26;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0299;2027-06-26;Bruno L.;PF;373,58;Pix;2027-06-26;2027-06-26;Pode confirmar meu procedimento? Vai ser no pix.
+V0300;2027-06-26;Diego A.;PF;331,71;Cartão;2027-07-26;;Tem horário na quinta? Prefiro pagar no cartão.
+V0301;2027-06-28;Elisa T.;PF;699,51;Cartão;2027-07-28;;Quero marcar a consulta de retorno. Pago no cartão.
+V0302;2027-06-28;Gabriela C.;PF;314,83;Pix;2027-06-28;2027-06-28;Quero marcar a consulta de retorno. Pago no pix.
+V0303;2027-06-28;Bruno L.;PF;238,9;Pix;2027-06-28;2027-06-28;Pode confirmar meu procedimento? Vai ser no pix.
+V0304;2027-06-28;Helena V.;PF;212,99;Pix;2027-06-28;2027-06-28;Pode confirmar meu procedimento? Vai ser no pix.
+V0305;2027-06-29;Célia R.;PF;531,43;Cartão;2027-07-29;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0306;2027-06-29;Helena V.;PF;1082,57;Pix;2027-06-29;2027-06-29;Pode confirmar meu procedimento? Vai ser no pix.
+V0307;2027-06-29;Júlia D.;PF;729,06;Pix;2027-06-29;2027-06-29;Pode confirmar meu procedimento? Vai ser no pix.
+V0308;2027-06-29;Fábio N.;PF;415,4;Cartão;2027-07-29;;Quero marcar a consulta de retorno. Pago no cartão.
+V0309;2027-06-30;Fábio N.;PF;1146,44;Cartão;2027-07-30;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0310;2027-06-30;Célia R.;PF;731,37;Pix;2027-06-30;2027-06-30;Pode confirmar meu procedimento? Vai ser no pix.
+V0311;2027-06-30;Helena V.;PF;900,66;Pix;2027-06-30;2027-06-30;Tem horário na quinta? Prefiro pagar no pix.
+V0312;2027-06-30;Fábio N.;PF;536,74;Boleto;2027-07-14;;Tem horário na quinta? Prefiro pagar no boleto.
+V0313;2027-07-01;Ana P.;PF;231,22;Pix;2027-07-01;2027-07-01;Pode confirmar meu procedimento? Vai ser no pix.
+V0314;2027-07-01;Gabriela C.;PF;226,66;Boleto;2027-07-15;;Quero marcar a consulta de retorno. Pago no boleto.
+V0315;2027-07-01;Fábio N.;PF;702,27;Cartão;2027-07-31;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0316;2027-07-01;Célia R.;PF;534,13;Cartão;2027-07-31;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0317;2027-07-02;Elisa T.;PF;772,8;Cartão;2027-08-01;;Tem horário na quinta? Prefiro pagar no cartão.
+V0318;2027-07-02;Célia R.;PF;1050,28;Cartão;2027-08-01;;Quero marcar a consulta de retorno. Pago no cartão.
+V0319;2027-07-02;Júlia D.;PF;211,36;Cartão;2027-08-01;;Quero marcar a consulta de retorno. Pago no cartão.
+V0320;2027-07-02;Diego A.;PF;231,51;Pix;2027-07-02;2027-07-02;Pode confirmar meu procedimento? Vai ser no pix.
+V0321;2027-07-03;Bruno L.;PF;517,84;Pix;2027-07-03;2027-07-03;Pode confirmar meu procedimento? Vai ser no pix.
+V0322;2027-07-03;Célia R.;PF;656,08;Pix;2027-07-03;2027-07-03;Tem horário na quinta? Prefiro pagar no pix.
+V0323;2027-07-03;Bruno L.;PF;939,19;Cartão;2027-08-02;;Pode confirmar meu procedimento? Vai ser no cartão.
+V0324;2027-07-03;Célia R.;PF;410,93;Cartão;2027-08-02;;Tem horário na quinta? Prefiro pagar no cartão.
