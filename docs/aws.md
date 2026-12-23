@@ -193,3 +193,13 @@ Também dependem dela o login com segundo fator e o link do Excel com prazo de 1
 | --- | --- | --- |
 | Link do Excel vazar | Vale 10 minutos e tem endereço aleatório | Quem tiver o link nesse prazo consegue baixar |
 | Excesso de pedidos | Limite geral no API Gateway | Falta limite por empresa e WAF |
+
+## Como publicar
+
+Gera custo, mesmo parado. Precisa do AWS CLI e do SAM CLI, com uma conta configurada.
+
+1. `sam build -t infra/template.yaml` e `sam deploy --guided --capabilities CAPABILITY_IAM`. Os endereços de retorno OAuth vêm do ChatGPT e do Claude.
+2. `python banco/aplicar.py CLUSTER_ARN SEGREDO_MESTRE_ARN SEGREDO_APP_ARN`, com os valores que o deploy mostrar.
+3. `aws s3 cp src/mensagens.json s3://BUCKET_MENSAGENS/pt-BR.json`
+4. Crie o usuário no Cognito e ligue o `sub` dele à empresa na tabela `izap.acesso`.
+5. No ChatGPT ou no Claude, adicione o conector com o endereço, o ID e o segredo do cliente do Cognito. Confirme essa ligação antes de prometer prazo: ela ainda não foi testada.
