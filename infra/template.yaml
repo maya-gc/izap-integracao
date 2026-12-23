@@ -1,0 +1,290 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: iZap - integracao com assistentes de IA (Lambda, Aurora PostgreSQL e S3)
+
+Parameters:
+  Ambiente: {Type: String, AllowedValues: [dev, prod], Default: dev}
+  EmailAlertas: {Type: String, Description: Quem recebe os alarmes}
+  RetornoLogin: {Type: CommaDelimitedList, Description: Enderecos de retorno OAuth informados pelo ChatGPT e pelo Claude}
+  PrefixoLogin: {Type: String, Description: Nome unico para o endereco de login do Cognito}
+
+Conditions:
+  Producao: !Equals [!Ref Ambiente, prod]
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    CodeUri: ../src
+    Timeout: 28
+    MemorySize: 512
+    Tracing: Active
+    KmsKeyArn: !GetAtt Chave.Arn
+    LoggingConfig: {LogFormat: JSON, LogGroup: !Ref Registros}
+    Environment:
+      Variables:
+        CLUSTER_ARN: !GetAtt Banco.DBClusterArn
+        SEGREDO_ARN: !Ref SegredoApp
+        BUCKET_MENSAGENS: !Ref Mensagens
+
+Resources:
+  # ---------- Criptografia e registros ----------
+  Chave:
+    Type: AWS::KMS::Key
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - {Sid: Conta, Effect: Allow, Principal: {AWS: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:root"}, Action: "kms:*", Resource: "*"}
+          - Sid: Registros
+            Effect: Allow
+            Principal: {Service: !Sub "logs.${AWS::Region}.amazonaws.com"}
+            Action: [kms:Encrypt, kms:Decrypt, kms:GenerateDataKey*, kms:DescribeKey]
+            Resource: "*"
+            Condition: {ArnLike: {"kms:EncryptionContext:aws:logs:arn": !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:*"}}
+          - Sid: Alarmes
+            Effect: Allow
+            Principal: {Service: cloudwatch.amazonaws.com}
+            Action: [kms:Decrypt, kms:GenerateDataKey*]
+            Resource: "*"
+  Registros:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties: {RetentionInDays: 90, KmsKeyId: !GetAtt Chave.Arn}
+
+  # ---------- S3: mensagens prontas e Excel ----------
+  Mensagens:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - {BucketKeyEnabled: true, ServerSideEncryptionByDefault: {SSEAlgorithm: "aws:kms", KMSMasterKeyID: !GetAtt Chave.Arn}}
+  Relatorios:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - {BucketKeyEnabled: true, ServerSideEncryptionByDefault: {SSEAlgorithm: "aws:kms", KMSMasterKeyID: !GetAtt Chave.Arn}}
+      LifecycleConfiguration:
+        Rules: [{Id: apagar, Status: Enabled, ExpirationInDays: 1}]
+  MensagensSoHttps:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Mensagens
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Deny, Principal: "*", Action: "s3:*", Resource: [!GetAtt Mensagens.Arn, !Sub "${Mensagens.Arn}/*"], Condition: {Bool: {"aws:SecureTransport": "false"}}}]
+  RelatoriosSoHttps:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Relatorios
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Deny, Principal: "*", Action: "s3:*", Resource: [!GetAtt Relatorios.Arn, !Sub "${Relatorios.Arn}/*"], Condition: {Bool: {"aws:SecureTransport": "false"}}}]
+
+  # ---------- PostgreSQL: rede fechada; as funcoes usam a Data API ----------
+  Rede:
+    Type: AWS::EC2::VPC
+    Properties: {CidrBlock: 10.20.0.0/16}
+  SubredeA:
+    Type: AWS::EC2::Subnet
+    Properties: {VpcId: !Ref Rede, CidrBlock: 10.20.1.0/24, AvailabilityZone: !Select [0, !GetAZs ""]}
+  SubredeB:
+    Type: AWS::EC2::Subnet
+    Properties: {VpcId: !Ref Rede, CidrBlock: 10.20.2.0/24, AvailabilityZone: !Select [1, !GetAZs ""]}
+  Subredes:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties: {DBSubnetGroupDescription: Banco sem internet, SubnetIds: [!Ref SubredeA, !Ref SubredeB]}
+  SemEntrada:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Nenhuma conexao direta ao banco
+      VpcId: !Ref Rede
+      SecurityGroupEgress: [{IpProtocol: "-1", CidrIp: 127.0.0.1/32, Description: Nenhuma saida}]
+  SegredoApp:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      KmsKeyId: !Ref Chave
+      GenerateSecretString: {SecretStringTemplate: '{"username":"izap_app"}', GenerateStringKey: password, PasswordLength: 40, ExcludePunctuation: true}
+  Banco:
+    Type: AWS::RDS::DBCluster
+    DeletionPolicy: Snapshot
+    UpdateReplacePolicy: Snapshot
+    Properties:
+      Engine: aurora-postgresql
+      EngineVersion: "17"
+      DatabaseName: izap
+      MasterUsername: izap_dono
+      ManageMasterUserPassword: true
+      MasterUserSecret: {KmsKeyId: !Ref Chave}
+      EnableHttpEndpoint: true
+      StorageEncrypted: true
+      KmsKeyId: !GetAtt Chave.Arn
+      DBSubnetGroupName: !Ref Subredes
+      VpcSecurityGroupIds: [!Ref SemEntrada]
+      BackupRetentionPeriod: !If [Producao, 35, 7]
+      DeletionProtection: !If [Producao, true, false]
+      EnableCloudwatchLogsExports: [postgresql]
+      ServerlessV2ScalingConfiguration: {MinCapacity: !If [Producao, 0.5, 0], MaxCapacity: 4}
+  BancoPrincipal:
+    Type: AWS::RDS::DBInstance
+    Properties: {DBClusterIdentifier: !Ref Banco, Engine: aurora-postgresql, DBInstanceClass: db.serverless, PubliclyAccessible: false}
+  BancoReserva:
+    Type: AWS::RDS::DBInstance
+    Condition: Producao
+    Properties: {DBClusterIdentifier: !Ref Banco, Engine: aurora-postgresql, DBInstanceClass: db.serverless, PubliclyAccessible: false}
+
+  # ---------- Login ----------
+  Usuarios:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      MfaConfiguration: "ON"
+      EnabledMfas: [SOFTWARE_TOKEN_MFA]
+      AdminCreateUserConfig: {AllowAdminCreateUserOnly: true}
+      Policies: {PasswordPolicy: {MinimumLength: 12, RequireLowercase: true, RequireUppercase: true, RequireNumbers: true, RequireSymbols: false}}
+      AccountRecoverySetting: {RecoveryMechanisms: [{Name: verified_email, Priority: 1}]}
+  EnderecoLogin:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties: {UserPoolId: !Ref Usuarios, Domain: !Ref PrefixoLogin}
+  Permissao:
+    Type: AWS::Cognito::UserPoolResourceServer
+    Properties: {UserPoolId: !Ref Usuarios, Identifier: izap, Name: izap, Scopes: [{ScopeName: usar, ScopeDescription: Consultar os dados da propria empresa}]}
+  Assistente:
+    Type: AWS::Cognito::UserPoolClient
+    DependsOn: Permissao
+    Properties:
+      UserPoolId: !Ref Usuarios
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, izap/usar]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs: !Ref RetornoLogin
+      AccessTokenValidity: 60
+      RefreshTokenValidity: 30
+      TokenValidityUnits: {AccessToken: minutes, RefreshToken: days}
+      EnableTokenRevocation: true
+      PreventUserExistenceErrors: ENABLED
+
+  # ---------- Porta de entrada ----------
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Auth:
+        DefaultAuthorizer: Login
+        Authorizers:
+          Login:
+            AuthorizationScopes: [izap/usar]
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${Usuarios}"
+              audience: [!Ref Assistente]
+      DefaultRouteSettings: {ThrottlingBurstLimit: 50, ThrottlingRateLimit: 25}
+      AccessLogSettings:
+        DestinationArn: !GetAtt Registros.Arn
+        Format: '{"pedido":"$context.requestId","rota":"$context.routeKey","status":"$context.status","ms":"$context.responseLatency"}'
+  Conector:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: conector_mcp.tratar
+      Environment:
+        Variables:
+          EMISSOR: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${Usuarios}"
+          ORIGENS: https://chatgpt.com,https://claude.ai
+          FUNCOES: !Sub '{"antes_e_depois":"${AntesDepois}","resumo_vendas":"${Vendas}","cobrancas_em_atraso":"${Cobrancas}","gerar_relatorio_excel":"${Excel}"}'
+      Policies:
+        - LambdaInvokePolicy: {FunctionName: !Ref AntesDepois}
+        - LambdaInvokePolicy: {FunctionName: !Ref Vendas}
+        - LambdaInvokePolicy: {FunctionName: !Ref Cobrancas}
+        - LambdaInvokePolicy: {FunctionName: !Ref Excel}
+        - Statement: [{Effect: Allow, Action: kms:Decrypt, Resource: !GetAtt Chave.Arn}]
+      Events:
+        Conversa: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /mcp, Method: ANY}}
+        Descoberta: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /.well-known/oauth-protected-resource, Method: GET, Auth: {Authorizer: NONE}}}
+        DescobertaMcp: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /.well-known/oauth-protected-resource/mcp, Method: GET, Auth: {Authorizer: NONE}}}
+
+  # ---------- Uma funcao por ferramenta ----------
+  AntesDepois:
+    Type: AWS::Serverless::Function
+    Properties: {Handler: funcoes.antes_e_depois, Policies: [!Ref LerDados]}
+  Vendas:
+    Type: AWS::Serverless::Function
+    Properties: {Handler: funcoes.resumo_vendas, Policies: [!Ref LerDados]}
+  Cobrancas:
+    Type: AWS::Serverless::Function
+    Properties: {Handler: funcoes.cobrancas_em_atraso, Policies: [!Ref LerDados]}
+  Excel:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: funcoes.gerar_relatorio_excel
+      MemorySize: 2048  # monta 10 mil vendas dentro do limite de 28 segundos
+      Environment: {Variables: {BUCKET_RELATORIOS: !Ref Relatorios}}
+      Policies:
+        - !Ref LerDados
+        - Statement:
+            - {Effect: Allow, Action: [s3:PutObject, s3:GetObject], Resource: !Sub "${Relatorios.Arn}/*"}
+            - {Effect: Allow, Action: kms:GenerateDataKey, Resource: !GetAtt Chave.Arn}
+  LerDados:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - {Effect: Allow, Action: [rds-data:BeginTransaction, rds-data:ExecuteStatement, rds-data:CommitTransaction, rds-data:RollbackTransaction], Resource: !GetAtt Banco.DBClusterArn}
+          - {Effect: Allow, Action: secretsmanager:GetSecretValue, Resource: !Ref SegredoApp}
+          - {Effect: Allow, Action: s3:GetObject, Resource: !Sub "${Mensagens.Arn}/pt-BR.json"}
+          - {Effect: Allow, Action: kms:Decrypt, Resource: !GetAtt Chave.Arn}
+
+  # ---------- Alarmes ----------
+  Alertas:
+    Type: AWS::SNS::Topic
+    Properties: {KmsMasterKeyId: !Ref Chave, Subscription: [{Protocol: email, Endpoint: !Ref EmailAlertas}]}
+  AlarmeErros:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Alguma funcao falhou
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alertas]
+  AlarmeLentidao:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Conector acima de 5 segundos em 95% dos pedidos
+      Namespace: AWS/Lambda
+      MetricName: Duration
+      Dimensions: [{Name: FunctionName, Value: !Ref Conector}]
+      ExtendedStatistic: p95
+      Period: 300
+      EvaluationPeriods: 3
+      Threshold: 5000
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref Alertas]
+
+Outputs:
+  Endereco: {Description: Informe no ChatGPT ou no Claude, Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/mcp"}
+  ClusterArn: {Value: !GetAtt Banco.DBClusterArn}
+  SegredoMestre: {Value: !GetAtt Banco.MasterUserSecret.SecretArn}
+  SegredoAplicacao: {Value: !Ref SegredoApp}
+  BucketMensagens: {Value: !Ref Mensagens}

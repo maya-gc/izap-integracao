@@ -6,10 +6,12 @@ o relatório aparece vazio no celular, em prévias e no Modo Protegido do Excel.
 """
 import re
 import zipfile
+from copy import copy
 from datetime import date
 from pathlib import Path
 
 from openpyxl import Workbook
+from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.chart.data_source import NumData, NumVal, StrData, StrRef, StrVal
 from openpyxl.chart.label import DataLabelList
@@ -24,8 +26,8 @@ from openpyxl.utils import get_column_letter
 from openpyxl.workbook.defined_name import DefinedName
 
 import calculo
+from mensagens import texto
 
-PASTA_PADRAO = Path(__file__).parent / "relatorios"
 AZUL, CLARO, CINZA, VERMELHO, VERDE = "1F3A5F", "EAF0F7", "8C8C8C", "C0504D", "2E8B57"
 REAL = '"R$" #,##0;[Red]-"R$" #,##0;"R$" 0'
 SEM_ZERO = '"R$" #,##0;-"R$" #,##0;""'
@@ -41,7 +43,7 @@ class Planilha:
     def __init__(self):
         self.wb = Workbook()
         self.wb.remove(self.wb.active)
-        self.resultados = {}
+        self.resultados, self.estilos = {}, {}
         for nome in ABAS:
             ws = self.wb.create_sheet(nome)
             ws.sheet_view.showGridLines = False
@@ -55,14 +57,18 @@ class Planilha:
             tam=10, alinha=None, quebra=False, borda=False, italico=False):
         c = ws[ref]
         c.value = valor
-        c.font = Font(name="Arial", size=tam, bold=negrito, italic=italico, color=cor)
-        c.alignment = Alignment(horizontal=alinha, vertical="center", wrap_text=quebra)
-        if formato:
-            c.number_format = formato
-        if fundo:
-            c.fill = PatternFill("solid", fgColor=fundo)
-        if borda:
-            c.border = Border(bottom=FINA)
+        estilo = (formato, negrito, cor, fundo, tam, alinha, quebra, borda, italico)
+        if estilo in self.estilos:  # criar o estilo em cada célula deixa o arquivo grande lento
+            c._style = copy(self.estilos[estilo])
+        else:
+            c.font = Font(name="Arial", size=tam, bold=negrito, italic=italico, color=cor)
+            c.alignment = Alignment(horizontal=alinha, vertical="center", wrap_text=quebra)
+            c.number_format = formato or ("dd/mm/yyyy" if isinstance(valor, date) else "General")
+            if fundo:
+                c.fill = PatternFill("solid", fgColor=fundo)
+            if borda:
+                c.border = Border(bottom=FINA)
+            self.estilos[estilo] = copy(c._style)
         if isinstance(valor, str) and valor.startswith("="):
             self.resultados[ws.title][ref] = resultado
         return c
@@ -154,25 +160,30 @@ def _grafico(pl, tipo, titulo, ws, categorias, series, ancora, destino, largura,
     destino.add_chart(g, ancora)
 
 
-def _caminho_livre(pasta, nome):
-    caminho, n = pasta / f"{nome}.xlsx", 2
-    while caminho.exists():
-        caminho, n = pasta / f"{nome} ({n}).xlsx", n + 1
-    return caminho
+def _seguro(v):
+    """Texto de cliente não pode virar fórmula nem levar caractere de controle ao Excel."""
+    if not isinstance(v, str):
+        return v
+    v = ILLEGAL_CHARACTERS_RE.sub("", v)
+    return "'" + v if v.lstrip().startswith(("=", "+", "-", "@")) else v
 
 
-def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
-    proj, diag = calculo.projecao(empresa, semanas), calculo.diagnostico_split(empresa)
-    resumo, cobr = calculo.resumo_vendas(empresa), calculo.cobrancas(empresa)
+def gerar_excel(dados, semanas, pasta, texto_cobranca):
+    perfil, vendas, contas = dados
+    limpar = lambda linha: {k: _seguro(v) for k, v in linha.items()}
+    dados = limpar(perfil), [limpar(v) for v in vendas], [limpar(c) for c in contas]
+    proj, diag = calculo.projecao(dados, semanas), calculo.diagnostico_split(dados)
+    resumo, cobr = calculo.resumo_vendas(dados), calculo.cobrancas(dados)
     p, linhas, impostos = proj["premissas"], proj["linhas"], proj["impostos"]
     perfil, vendas, contas, afeta = p["perfil"], p["vendas"], p["contas"], diag["pode_usar_split"]
     nome, hoje, (ini, fim) = perfil["nome"].split(" (")[0], perfil["hoje"], diag["periodo"]
+    ficticio = perfil["demonstracao"]
     pl = Planilha()
     por, aba = pl.por, {n: pl.wb[n] for n in ABAS}
 
     # ---------- Base de vendas ----------
     ws = aba["Base de vendas"]
-    pl.topo(ws, "Base de vendas", "Pedidos feitos pelo WhatsApp. Dados fictícios.",
+    pl.topo(ws, "Base de vendas", "Pedidos feitos pelo WhatsApp." + " Dados fictícios." * ficticio,
             ["Pedido", "Data", "Cliente", "Tipo", "Valor", "Pagamento", "Vencimento", "Pago em", "Situação", "Entra no split?",
              "Vencimento do imposto", "Imposto x dias no caixa", "Mensagem do cliente"], [10, 13, 28, 8, 13, 12, 13, 13, 12, 12, 15, 17, 66])
     for n, v in enumerate(vendas, 5):
@@ -194,7 +205,7 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
 
     # ---------- Contas a pagar ----------
     ws = aba["Contas a pagar"]
-    pl.topo(ws, "Contas a pagar", "Dados fictícios. Os valores em amarelo podem ser alterados.", ["Conta", "Vencimento", "Valor"], [34, 15, 16])
+    pl.topo(ws, "Contas a pagar", "Dados fictícios. " * ficticio + "Os valores em amarelo podem ser alterados.", ["Conta", "Vencimento", "Valor"], [34, 15, 16])
     for n, k in enumerate(contas, 5):
         por(ws, f"A{n}", k["descricao"], borda=True)
         por(ws, f"B{n}", k["vencimento"], DATA, alinha="center", borda=True)
@@ -221,12 +232,12 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
     pl.topo(ws, "Premissas", "Mude só as células amarelas. O restante recalcula sozinho.", ["Premissa", "Valor", "De onde vem"], [48, 18, 62])
     media = lambda sim: f'=SUMIFS({V("E")},{V("J")},"{sim}",{V("B")},">="&data_referencia-84)/12'
     itens = [
-        ("Data de referência", "data_referencia", hoje, DATA, None, "Fim dos dados fictícios"),
-        ("Saldo em caixa hoje", "saldo_inicial", p["saldo"], REAL, "editar", "Fictício"),
+        ("Data de referência", "data_referencia", hoje, DATA, None, "Fim dos dados fictícios" if ficticio else "Dia da consulta"),
+        ("Saldo em caixa hoje", "saldo_inicial", p["saldo"], REAL, "editar", "Fictício" if ficticio else "Cadastro da empresa"),
         ("Alíquota de CBS e IBS em 2027", "aliquota", perfil["aliquota"], PORC, "editar",
          "CBS 10,4% + IBS 0,1% (Resolução do Senado 61/2026)" if perfil["aliquota"] else "Zero: CBS e IBS ficam no DAS"),
         ("Imposto dentro do valor da venda", "fracao_imposto", p["fracao"], PORC, "=aliquota/(1+aliquota)", "O preço já inclui o imposto"),
-        ("Compras com crédito, em % das vendas", "compras_pct", p["compras_pct"], PORC, "editar", "Fictício"),
+        ("Compras com crédito, em % das vendas", "compras_pct", p["compras_pct"], PORC, "editar", "Fictício" if ficticio else "Cadastro da empresa"),
         ("Vendas por semana que entram no split", "venda_split", p["semanal"]["Vendas no split"], REAL, media("Sim"), "Média das últimas 12 semanas"),
         ("Outras vendas por semana", "venda_outras", p["semanal"]["Outras vendas"], REAL, media("Não"), "Média das últimas 12 semanas"),
         ("Total em atraso", "total_atrasado", p["atrasado"], REAL, f"='Cobranças'!B{tot}", "Aba Cobranças"),
@@ -309,7 +320,7 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
 
     # ---------- Vendas ----------
     ws = aba["Vendas"]
-    pl.topo(ws, "Resumo das vendas", f"De {vendas[0]['data']:%d/%m/%Y} a {vendas[-1]['data']:%d/%m/%Y}. O último mês está incompleto.",
+    pl.topo(ws, "Resumo das vendas", f"De {max(ini, vendas[0]['data']):%d/%m/%Y} a {vendas[-1]['data']:%d/%m/%Y}. O último mês está incompleto.",
             ["Mês", "Vendas", "", "Pagamento", "Vendas", "", "Maiores clientes", "Vendas"], [14, 15, 4, 16, 15, 4, 30, 15])
     for col in "CF":
         ws[f"{col}4"].fill = PatternFill()
@@ -321,17 +332,17 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
     meios = list(resumo["pct_por_meio"].items())
     for n, (m, parte) in enumerate(meios, 5):
         por(ws, f"D{n}", m, borda=True)
-        por(ws, f"E{n}", f'=SUMIFS({V("E")},{V("F")},D{n})', REAL, parte * resumo["total"], borda=True)
+        por(ws, f"E{n}", f'=SUMIFS({V("E")},{V("F")},D{n},{V("B")},">="&periodo_inicio)', REAL, parte * resumo["total"], borda=True)
     for n, (c, valor) in enumerate(resumo["maiores_clientes"], 5):
         por(ws, f"G{n}", c, borda=True)
-        por(ws, f"H{n}", f'=SUMIFS({V("E")},{V("C")},G{n})', REAL, valor, borda=True)
+        por(ws, f"H{n}", f'=SUMIFS({V("E")},{V("C")},G{n},{V("B")},">="&periodo_inicio)', REAL, valor, borda=True)
     _grafico(pl, "barra", "Vendas por mês (R$)", ws, ("A", 5, 4 + len(meses)), [("B", "Vendas", 5, 4 + len(meses), AZUL)], "A11", ws, 13, 7.5, rotulos=True)
     _grafico(pl, "barra", "Como os clientes pagam (R$)", ws, ("D", 5, 4 + len(meios)), [("E", "Vendas", 5, 4 + len(meios), AZUL)], "G11", ws, 10.5, 7.5, rotulos=True)
 
     # ---------- Antes e depois ----------
     ws, menor, fimc = aba["Antes e depois"], proj["menor_saldo"], proj["saldo_final"]
-    pl.topo(ws, nome, f"Efeito do split payment no caixa. Simulação com dados fictícios, a partir de {hoje:%d/%m/%Y}.", None, [46, 20, 20, 20, 4])
-    frase = ("O imposto total não muda. Ele só sai mais cedo do seu caixa." if afeta else "Nada muda para você agora. " + diag["motivo"])
+    pl.topo(ws, nome, f"Efeito do split payment no caixa. Simulação{' com dados fictícios' * ficticio}, a partir de {hoje:%d/%m/%Y}.", None, [46, 20, 20, 20, 4])
+    frase = (texto("split_sim") if afeta else texto("split_nao", motivo=diag["motivo"]))
     ws.merge_cells("A4:D4")
     por(ws, "A4", frase, negrito=True, tam=12, cor="FFFFFF", fundo=AZUL, quebra=True)
     ws["A4"].alignment = Alignment(horizontal="left", vertical="center", wrap_text=True, indent=1)
@@ -363,9 +374,9 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
     ws.conditional_formatting.add("B11:C12", CellIsRule(operator="lessThan", formula=["0"], fill=PatternFill("solid", bgColor="F9D6D5")))
 
     por(ws, "A14", "O que fazer", negrito=True, tam=12, cor=AZUL)
-    for n, texto in enumerate(calculo.antes_e_depois(empresa, semanas)["acoes"], 15):
+    for n, acao in enumerate(calculo.antes_e_depois(dados, semanas)["acoes"], 15):
         ws.merge_cells(f"A{n}:D{n}")
-        por(ws, f"A{n}", f"{n - 14}. {texto}".replace("R$ ", "R$\u00a0"), tam=11, quebra=True)
+        por(ws, f"A{n}", f"{n - 14}. {acao}".replace("R$ ", "R$\u00a0"), tam=11, quebra=True)
         ws.row_dimensions[n].height = 34
     g = 19
     linhas_g = [("K", "Hoje", 5, n2, CINZA), ("L", "Com split", 5, n2, VERMELHO), ("M", "Com split e cobrança", 5, n2, VERDE)]
@@ -389,9 +400,8 @@ def gerar_excel(empresa, semanas=13, pasta=None, texto_cobranca=lambda c: ""):
 
     for a, cor in zip(ABAS, [VERDE, AZUL, AZUL, AZUL, CINZA, CINZA, CINZA, CINZA]):
         aba[a].sheet_properties.tabColor = cor
-    pasta = Path(pasta).expanduser() if pasta else PASTA_PADRAO
-    pasta.mkdir(parents=True, exist_ok=True)
-    caminho = _caminho_livre(pasta, f"Split payment - {nome} - {hoje}")
+    limpo = re.sub(r'[<>:"/\\|?*]', "", nome)[:80].strip()
+    caminho = Path(pasta) / f"Split payment - {limpo} - {hoje}.xlsx"
     pl.wb.save(caminho)
     _gravar_resultados(caminho, pl.resultados)
     return caminho

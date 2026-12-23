@@ -1,205 +1,265 @@
-"""Confere o projeto sem internet e sem IA. Rodar: python testes.py"""
-import asyncio
-import base64
-import io
+"""Confere a integração em um PostgreSQL de verdade, sem AWS. Rodar: python testes.py
+
+Os códigos (RF, RNF, RS) são os de docs/requisitos.md.
+"""
 import json
-import subprocess
+import os
+import re
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.request
+from datetime import date
 from pathlib import Path
-from types import SimpleNamespace
+from time import monotonic
 from unittest import mock
 
-import requests
+sys.path.insert(0, str(Path(__file__).parent / "local"))
+import psycopg
+from ambiente import EMPRESAS, RAIZ, Ambiente, conector_mcp, funcoes
 from openpyxl import load_workbook
-from rich.cells import cell_len
-from rich.console import Console
+from servidor import criar, evento
 
+import banco
 import calculo
+import mensagens
 import relatorio
-import tela
 from ferramentas import FERRAMENTAS, executar
-from ia import Assistente
+
+DISTRIBUIDORA, CLINICA = EMPRESAS.values()
 
 
-class Testes(unittest.TestCase):
-    def test_empresas_recebem_respostas_diferentes(self):
-        self.assertEqual(executar("antes_e_depois", {}, "distribuidora")["split_afeta"], "sim")
-        clinica = executar("antes_e_depois", {}, "clinica")
-        self.assertEqual(clinica["split_afeta"], "não")
-        self.assertTrue(all(x["hoje"] == x["com_split"] for x in clinica["comparacao"]))
+def setUpModule():
+    global pasta, amb
+    pasta = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+    amb = Ambiente(pasta.name)
 
-    def test_split_reduz_e_cobranca_melhora_o_caixa(self):
-        m = calculo.projecao("distribuidora")["menor_saldo"]
-        self.assertLess(m["saldo_com_split"]["valor"], m["saldo_sem_split"]["valor"])
-        self.assertGreater(m["saldo_split_cobranca"]["valor"], m["saldo_com_split"]["valor"])
 
-    def test_excel(self):
-        for empresa, graficos in (("distribuidora", 4), ("clinica", 3)):
-            with self.subTest(empresa), tempfile.TemporaryDirectory() as pasta:
-                arquivo = executar("gerar_relatorio_excel", {}, empresa, pasta)["arquivo"]
-                formulas, valores = load_workbook(arquivo), load_workbook(arquivo, data_only=True)
-                self.assertEqual(formulas.sheetnames, relatorio.ABAS)
-                self.assertEqual(sum(len(ws._charts) for ws in formulas), graficos)
-                for ws in formulas:
-                    for linha in ws.iter_rows():
-                        for c in linha:
-                            if isinstance(c.value, str) and c.value.startswith("="):
-                                self.assertIsNotNone(valores[ws.title][c.coordinate].value, f"{ws.title}!{c.coordinate} sem valor")
-                r = calculo.antes_e_depois(empresa)
-                self.assertAlmostEqual(valores["Antes e depois"]["B11"].value, r["hoje"]["valor"], 4)
-                self.assertAlmostEqual(valores["Antes e depois"]["C11"].value, r["depois"]["valor"], 4)
-                formulas.close()
-                valores.close()
+def tearDownModule():
+    amb.parar()
+    pasta.cleanup()
 
-    def test_atalhos_chamam_a_ferramenta_certa(self):
-        from cli import ATALHOS
-        with tempfile.TemporaryDirectory() as pasta:
-            for numero, esperada in zip("1234", FERRAMENTAS):
-                chamadas = []
-                Assistente("distribuidora", "demo", pasta=pasta, ao_chamar=lambda n, _: chamadas.append(n)).perguntar(ATALHOS[numero])
-                self.assertEqual(chamadas, [esperada])
 
-    def test_servidor_mcp_tem_as_mesmas_ferramentas(self):
-        import servidor_mcp
+def dados_de(usuario):
+    with amb.como_aplicacao() as consultar:
+        return banco.carregar(consultar, usuario)
+
+
+def mcp(metodo, params=None, usuario=DISTRIBUIDORA, **cabecalhos):
+    corpo = json.dumps({"jsonrpc": "2.0", "id": 1, "method": metodo, "params": params or {}})
+    return conector_mcp.tratar(evento("POST", "/mcp", corpo, usuario, cabecalhos))
+
+
+def usar(nome, **args):
+    return json.loads(mcp("tools/call", {"name": nome, "arguments": args})["body"])
+
+
+class Contas(unittest.TestCase):
+    def test_rf01_antes_e_depois(self):
+        r = funcoes.antes_e_depois({"usuario": DISTRIBUIDORA})
+        self.assertEqual([(x["hoje"], x["com_split"]) for x in r["comparacao"]], [("R$ 1.000", "R$ 905"), ("R$ 0", "R$ 15.870"), ("R$ 5.466", "-R$ 1.906")])
+        self.assertIn("R$ 7.404", r["o_que_fazer"][0])
+        self.assertEqual(funcoes.antes_e_depois({"usuario": CLINICA})["split_afeta"], "não")
+
+    def test_rf02_vendas_e_rf03_cobrancas(self):
+        self.assertEqual(funcoes.resumo_vendas({"usuario": DISTRIBUIDORA})["total"], "R$ 536.458")
+        r = funcoes.cobrancas_em_atraso({"usuario": DISTRIBUIDORA})
+        self.assertEqual((r["total"], r["quantidade"], r["maiores"][0]["cliente"]), ("R$ 19.916", 5, "Bar do Tonho"))
+        self.assertIn("Nenhuma mensagem foi enviada", r["aviso"])
+
+    def test_rf04_excel(self):
+        for usuario, graficos in ((DISTRIBUIDORA, 4), (CLINICA, 3)):
+            for semanas in (4, 26):
+                with self.subTest(usuario=usuario, semanas=semanas):
+                    r = funcoes.gerar_relatorio_excel({"usuario": usuario, "argumentos": {"semanas": semanas}})
+                    arquivo = amb.arquivos / r["arquivo"]
+                    formulas, valores = load_workbook(arquivo), load_workbook(arquivo, data_only=True)
+                    self.assertEqual(formulas.sheetnames, relatorio.ABAS)
+                    self.assertEqual(sum(len(ws._charts) for ws in formulas), graficos)
+                    vazias = [f"{ws.title}!{c.coordinate}" for ws in formulas for linha in ws for c in linha
+                              if c.data_type == "f" and valores[ws.title][c.coordinate].value is None]
+                    self.assertEqual(vazias, [])
+                    r = calculo.antes_e_depois(dados_de(usuario), semanas)
+                    self.assertAlmostEqual(valores["Antes e depois"]["C11"].value, r["depois"]["valor"], 4)
+
+    def test_saldo_fecha_com_entradas_e_saidas(self):
+        for usuario in EMPRESAS.values():
+            p = calculo.projecao(dados_de(usuario), 26)
+            soma = lambda campo: sum(x[campo] for x in p["linhas"])
+            esperado = p["premissas"]["saldo"] + soma("a_receber") + soma("vendas_novas") - soma("compras") - soma("contas") - soma("imposto_sem_split")
+            self.assertAlmostEqual(p["saldo_final"]["saldo_sem_split"], esperado, 4)
+
+    def test_rf06_empresa_nova_sem_vendas(self):
+        perfil, _, contas = dados_de(DISTRIBUIDORA)
         for nome in FERRAMENTAS:
-            self.assertTrue(callable(getattr(servidor_mcp, nome)))
+            self.assertEqual(executar(nome, {}, (perfil, [], contas)), {"erro": mensagens.PADRAO["sem_vendas"]})
 
-    def test_erro_vira_texto(self):
-        self.assertIn("erro", executar("resumo_vendas", {}, "nao_existe"))
+    def test_atraso_antigo_conta_na_cobranca_mas_nao_nas_vendas(self):
+        perfil, vendas, contas = dados_de(DISTRIBUIDORA)
+        antiga = {**vendas[0], "id": "V0", "data": date(2026, 1, 5), "vencimento": date(2026, 2, 5), "pago_em": None, "valor": 100.0}
+        antes, depois = calculo.resumo_vendas((perfil, vendas, contas)), calculo.resumo_vendas((perfil, [antiga, *vendas], contas))
+        self.assertEqual(depois["total"], antes["total"])
+        self.assertAlmostEqual(depois["atrasado"], antes["atrasado"] + 100)
 
-    def test_semanas_ficam_entre_4_e_26(self):
-        for pedido, usado in ((3, 4), (13, 13), (27, 26)):
-            self.assertEqual(calculo.projecao("distribuidora", pedido)["semanas"], usado)
 
-    def test_quadros_alinhados_e_com_acentos(self):
-        for empresa in ("distribuidora", "clinica"):
-            for numero, nome in zip("1234", FERRAMENTAS):
-                with self.subTest(empresa=empresa, tela=numero), tempfile.TemporaryDirectory() as pasta:
-                    saida = io.StringIO()
-                    with mock.patch.object(tela, "console", Console(file=saida, width=100, highlight=False, legacy_windows=False)):
-                        tela.mostrar(nome, executar(nome, {}, empresa, pasta))
-                    linhas = saida.getvalue().splitlines()
-                    self.assertEqual({cell_len(x) for x in linhas}, {tela.LARGURA})
-                    self.assertEqual((linhas[0][0], linhas[0][-1], linhas[-1][0], linhas[-1][-1]), tuple("╭╮╰╯"))
-                    self.assertTrue(all(x[0] == x[-1] == "│" for x in linhas[1:-1]))
-                    self.assertNotRegex(saida.getvalue(), "Ã|�")
+class Seguranca(unittest.TestCase):
+    def test_rs01_cada_usuario_ve_so_a_propria_empresa(self):
+        nomes = {}
+        for usuario in EMPRESAS.values():
+            perfil, vendas, _ = dados_de(usuario)
+            nomes[usuario] = {v["cliente"] for v in vendas}
+            with amb.como_aplicacao() as consultar:
+                consultar("SELECT set_config('izap.usuario', :usuario, true)", usuario=usuario)
+                for tabela in ("empresa", "comprador", "venda", "conta_a_pagar"):
+                    coluna = "id" if tabela == "empresa" else "empresa_id"
+                    self.assertEqual(len(consultar(f"SELECT DISTINCT {coluna} FROM izap.{tabela}")), 1, tabela)
+        self.assertFalse(nomes[DISTRIBUIDORA] & nomes[CLINICA])
 
-    def test_terminal_de_ponta_a_ponta(self):
-        cli = Path(__file__).with_name("cli.py")
-        with tempfile.TemporaryDirectory() as pasta:
-            for args, esperado in ((["1"], "O imposto total não muda"), (["--empresa", "clinica", "1"], "Nada muda para você"),
-                                   (["4"], "Excel pronto")):
-                with self.subTest(args):
-                    r = subprocess.run([sys.executable, str(cli), "--ia", "demo", "--pasta", pasta, *args],
-                                       capture_output=True, encoding="utf-8", timeout=60)
-                    self.assertEqual(r.returncode, 0, r.stderr)
-                    self.assertIn(esperado, r.stdout)
-            self.assertEqual(len(list(Path(pasta).glob("*.xlsx"))), 1)
+    def test_rs01_sem_usuario_valido_nada_aparece(self):
+        for usuario in ("", "ninguem", "' OR '1'='1", f"{DISTRIBUIDORA}' --"):
+            self.assertIn("erro", funcoes.resumo_vendas({"usuario": usuario}))
+        with amb.como_aplicacao() as consultar:
+            self.assertEqual(consultar("SELECT * FROM izap.venda"), [])
 
-    def test_servidor_mcp_responde(self):
-        import servidor_mcp
-        self.assertEqual({t.name for t in asyncio.run(servidor_mcp.mcp.list_tools())}, set(FERRAMENTAS))
-        r = asyncio.run(servidor_mcp.mcp.call_tool("resumo_vendas", {"empresa": "clinica"}))
-        self.assertEqual(json.loads(r.content[0].text), executar("resumo_vendas", {}, "clinica"))
+    def test_rs01_usuario_nao_passa_para_a_proxima_transacao(self):
+        with psycopg.connect(amb.dono, user="izap_app", password="senhalocal") as c:
+            c.execute("SELECT set_config('izap.usuario', %s, true)", [DISTRIBUIDORA])
+            self.assertGreater(c.execute("SELECT count(*) FROM izap.venda").fetchone()[0], 0)
+            c.commit()
+            self.assertEqual(c.execute("SELECT count(*) FROM izap.venda").fetchone()[0], 0)
 
-    def test_claude_chama_ferramenta_e_responde(self):
-        bloco = SimpleNamespace(type="tool_use", id="t1", name="resumo_vendas", input={})
-        respostas = [SimpleNamespace(stop_reason="tool_use", content=[bloco]),
-                     SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text="Pronto.")])]
-        with mock.patch("anthropic.Anthropic") as api:
-            api.return_value.messages.create.side_effect = respostas
-            ia = Assistente("distribuidora", "claude")
-            self.assertEqual(ia.perguntar("Como estão minhas vendas?"), "Pronto.")
-        resultado = ia.historico[2]["content"][0]
-        self.assertEqual(resultado["tool_use_id"], "t1")
-        self.assertEqual(json.loads(resultado["content"]), executar("resumo_vendas", {}, "distribuidora"))
+    def test_rs02_aplicacao_so_le(self):
+        for sql in ("UPDATE izap.venda SET valor = 1", "DELETE FROM izap.venda", "SELECT * FROM izap.acesso", "INSERT INTO izap.acesso VALUES ('x', gen_random_uuid())",
+                    "ALTER TABLE izap.venda DISABLE ROW LEVEL SECURITY", "SET ROLE postgres"):
+            with self.subTest(sql), self.assertRaises(psycopg.errors.InsufficientPrivilege), amb.como_aplicacao() as consultar:
+                consultar(sql)
 
-    def test_ollama_chama_ferramenta_e_esconde_o_raciocinio(self):
-        mensagens = [{"role": "assistant", "tool_calls": [{"function": {"name": "resumo_vendas", "arguments": {}}}]},
-                     {"role": "assistant", "content": "<think>rascunho</think>Pronto."}]
-        respostas = [mock.Mock(status_code=200, **{"json.return_value": {"message": m}}) for m in mensagens]
-        with mock.patch("ia.requests.post", side_effect=respostas):
-            ia = Assistente("distribuidora", "ollama")
-            self.assertEqual(ia.perguntar("Como estão minhas vendas?"), "Pronto.")
-        self.assertEqual(json.loads(ia.historico[2]["content"]), executar("resumo_vendas", {}, "distribuidora"))
+    def test_rs02_toda_tabela_tem_regra_de_linha(self):
+        with amb.como_dono() as consultar:
+            sem = consultar("SELECT relname FROM pg_class WHERE relnamespace = 'izap'::regnamespace AND relkind = 'r' AND NOT relrowsecurity")
+        self.assertEqual(sem, [])
 
-    def test_falha_da_ia_nao_deixa_conversa_pela_metade(self):
-        with mock.patch("ia.requests.post", side_effect=requests.ConnectionError):
-            ia = Assistente("distribuidora", "ollama")
-            with self.assertRaises(requests.ConnectionError):
-                ia.perguntar("Oi")
-        self.assertEqual(ia.historico, [])
+    def test_venda_nao_aponta_para_comprador_de_outra_empresa(self):
+        with self.assertRaises(psycopg.errors.ForeignKeyViolation), amb.como_dono() as consultar:
+            consultar("INSERT INTO izap.venda SELECT e.id, 'X1', c.id, '2027-01-01', 10, 'Pix', '2027-01-01' FROM izap.empresa e "
+                      "JOIN izap.comprador c ON c.empresa_id <> e.id LIMIT 1")
 
-    def test_dados_ficticios_sao_coerentes(self):
-        for empresa in calculo.listar_empresas():
-            perfil, vendas, contas = calculo.carregar(empresa)
-            self.assertEqual(len({v["id"] for v in vendas}), len(vendas))
-            self.assertTrue(contas and all(c["valor"] > 0 for c in contas))
-            for v in vendas:
-                with self.subTest(empresa=empresa, venda=v["id"]):
-                    self.assertGreater(v["valor"], 0)
-                    self.assertIn(v["tipo"], ("PF", "PJ"))
-                    self.assertIn(v["meio"], ("Pix", "Boleto", "Cartão"))
-                    self.assertTrue(v["data"] <= v["vencimento"] and v["data"] < perfil["hoje"])
-                    self.assertTrue(v["pago_em"] is None or v["vencimento"] <= v["pago_em"] < perfil["hoje"])
+    def test_rs03_ia_nao_escolhe_a_empresa(self):
+        for args in ({"empresa": "clinica"}, {"usuario": CLINICA}, {"semanas": 99}, {"semanas": "13"}, {"semanas": True}, {"semanas": None}):
+            for nome in FERRAMENTAS:
+                self.assertEqual(usar(nome, **args)["error"]["code"], -32602, (nome, args))
 
-    def test_totais_fecham(self):
-        for empresa in calculo.listar_empresas():
-            with self.subTest(empresa):
-                _, vendas, _ = calculo.carregar(empresa)
-                r, p = calculo.resumo_vendas(empresa), calculo.projecao(empresa, 26)
-                pago = sum(v["valor"] for v in vendas if v["pago_em"])
-                self.assertAlmostEqual(pago + r["a_receber"] + r["atrasado"], r["total"], 4)
-                self.assertAlmostEqual(sum(r["pct_por_meio"].values()), 1)
-                entra = sum(x["a_receber"] + x["vendas_novas"] - x["compras"] - x["contas"] for x in p["linhas"])
-                saldo, soma = p["premissas"]["saldo"], lambda campo: sum(x[campo] for x in p["linhas"])
-                self.assertAlmostEqual(p["saldo_final"]["saldo_sem_split"], saldo + entra - soma("imposto_sem_split"), 4)
-                com_split = saldo + entra - soma("retido_split") - soma("imposto_com_split")
-                self.assertAlmostEqual(p["saldo_final"]["saldo_com_split"], com_split, 4)
-                self.assertAlmostEqual(p["saldo_final"]["saldo_split_cobranca"], com_split + r["atrasado"] * p["recuperacao"], 4)
+    def test_rs04_texto_de_cliente_nao_vira_formula(self):
+        perfil, vendas, contas = dados_de(DISTRIBUIDORA)
+        for v in vendas:
+            v["mensagem_whatsapp"] = '=HYPERLINK("http://mal","clique")\x07'
+            v["cliente"] = "+" + v["cliente"]
+        perfil["nome"] = "../../=Empresa: teste?"
+        with tempfile.TemporaryDirectory() as t:
+            arquivo = Path(executar("gerar_relatorio_excel", {}, (perfil, vendas, contas), t)["arquivo"])
+            self.assertEqual(arquivo.resolve().parent, Path(t).resolve())
+            livro = load_workbook(arquivo)
+            self.assertTrue(all(c.data_type != "f" for col in "CM" for c in livro["Base de vendas"][col]))
+            self.assertTrue(all(c.data_type != "f" for col in "AE" for c in livro["Cobranças"][col]))
+            livro.close()
 
-    def test_conselhos_do_excel_seguem_as_semanas_pedidas(self):
-        for semanas in (4, 13, 26):
-            with self.subTest(semanas), tempfile.TemporaryDirectory() as pasta:
-                arquivo = executar("gerar_relatorio_excel", {"semanas": semanas}, "distribuidora", pasta)["arquivo"]
-                livro = load_workbook(arquivo, data_only=True)
-                textos = " ".join(str(livro["Antes e depois"][f"A{n}"].value) for n in range(15, 19))
-                livro.close()
-                sobra = calculo.projecao("distribuidora", semanas)["impostos"][-1]["credito_final"] > 0
-                self.assertEqual("crédito das compras" in textos, sobra)
+    def test_rs05_registros_sem_dados_de_clientes(self):
+        with self.assertLogs(level="INFO") as registros:
+            usar("cobrancas_em_atraso")
+        texto = " ".join(registros.output)
+        self.assertIn('"resultado": "ok"', texto)
+        self.assertNotRegex(texto, r"Tonho|R\$|" + DISTRIBUIDORA)
 
-    def test_conversa_completa(self):
-        cli = Path(__file__).with_name("cli.py")
-        with tempfile.TemporaryDirectory() as pasta:
-            r = subprocess.run([sys.executable, str(cli), "--ia", "demo", "--pasta", pasta], capture_output=True, encoding="utf-8",
-                               timeout=60, input="1\n4\n4\n/ajuda\n/empresa\n1\n/empresa xyz\nbom dia\n/sair\n")
-            self.assertEqual((r.returncode, r.stderr), (0, ""))
-            for texto in ("Agora: Clínica", "Nada muda para você", "Opções: clinica, distribuidora", "Posso mostrar"):
-                self.assertIn(texto, r.stdout)
-            self.assertEqual(len(list(Path(pasta).glob("*.xlsx"))), 2)  # o segundo não apaga o primeiro
+    def test_rs06_falha_interna_nao_revela_detalhes(self):
+        with mock.patch.object(funcoes, "abrir_banco", side_effect=RuntimeError("senha secreta")), self.assertLogs(level="ERROR") as registros:
+            r = usar("resumo_vendas")["result"]
+        self.assertTrue(r["isError"])
+        self.assertNotIn("secreta", json.dumps(r) + " ".join(registros.output))
 
-    def test_demonstracao_usa_os_numeros_do_projeto(self):
-        import gerar_demo
-        pagina = (gerar_demo.PASTA / "izap-demo.html").read_text(encoding="utf-8")
-        salvos = json.loads(pagina.split("const DADOS = ", 1)[1].split(";\n", 1)[0])
-        self.assertNotRegex(pagina, r"(src|href)=.https?:")  # precisa abrir sem internet
-        for atual, salvo in zip(gerar_demo.montar_dados(), salvos, strict=True):
-            with self.subTest(atual["id"]):
-                devem = executar("cobrancas_em_atraso", {}, atual["id"])
-                split = executar("antes_e_depois", {}, atual["id"])
-                quadros = {t["id"]: t["quadro"] for t in atual["turnos"]}
-                self.assertEqual(quadros["devendo"]["itens"], devem["maiores"])
-                self.assertEqual(quadros["split"]["comparacao"], split["comparacao"])
-                projecao = calculo.projecao(atual["id"])
-                self.assertEqual(quadros["caixa"]["saldo_fim"], calculo.brl(projecao["linhas"][3]["saldo_sem_split"]))
-                arquivo = io.BytesIO(base64.b64decode(salvo["turnos"][-1]["quadro"]["conteudo"]))
-                self.assertEqual(load_workbook(arquivo).sheetnames, relatorio.ABAS)
-                for lado in (atual, salvo):  # o Excel muda a cada geração por causa da data de criação
-                    for campo in ("conteudo", "tamanho"):
-                        lado["turnos"][-1]["quadro"].pop(campo)
-                self.assertEqual(salvo, atual, "rode gerar_demo.py de novo")
+
+class Conector(unittest.TestCase):
+    def test_rf05_conversa_mcp_por_http(self):
+        servidor = criar(DISTRIBUIDORA, porta=0)
+        threading.Thread(target=servidor.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{servidor.server_port}/mcp"
+
+        def pedir(metodo, **params):
+            corpo = json.dumps({"jsonrpc": "2.0", "id": 7, "method": metodo, "params": params}).encode()
+            with urllib.request.urlopen(urllib.request.Request(url, corpo, {"content-type": "application/json"}), timeout=20) as r:
+                return json.load(r)["result"]
+        try:
+            self.assertEqual(pedir("initialize", protocolVersion="2025-06-18")["protocolVersion"], "2025-06-18")
+            self.assertEqual({t["name"] for t in pedir("tools/list")["tools"]}, set(FERRAMENTAS))
+            r = pedir("tools/call", name="antes_e_depois", arguments={})
+            self.assertEqual(r["structuredContent"]["alerta"], "Com split, falta dinheiro na semana de 09/08.")
+            with self.assertRaises(urllib.error.HTTPError) as erro:
+                urllib.request.urlopen(url, timeout=20)
+            self.assertEqual(erro.exception.code, 405)
+        finally:
+            servidor.shutdown()
+            servidor.server_close()
+
+    def test_pedidos_invalidos(self):
+        for corpo, status in (("{", 400), ("[]", 400), ('{"method": 1}', 400), ('{"id":1,"method":"ping","params":[1]}', 400), ('{"method":"notifications/initialized"}', 202)):
+            self.assertEqual(conector_mcp.tratar(evento("POST", "/mcp", corpo, DISTRIBUIDORA))["statusCode"], status, corpo)
+        self.assertEqual(json.loads(mcp("outro")["body"])["error"]["code"], -32601)
+        self.assertEqual(json.loads(mcp("tools/call", {"name": ["x"]})["body"])["error"]["code"], -32602)
+
+    def test_rs07_origem_e_descoberta_do_login(self):
+        with mock.patch.dict(os.environ, ORIGENS="https://chatgpt.com,https://claude.ai", EMISSOR="https://login"):
+            self.assertEqual(mcp("ping", Origin="https://mal.example")["statusCode"], 403)
+            self.assertEqual(mcp("ping", Origin="https://claude.ai")["statusCode"], 200)
+            r = conector_mcp.tratar(evento("GET", "/.well-known/oauth-protected-resource", "", ""))
+            self.assertEqual(json.loads(r["body"])["authorization_servers"], ["https://login"])
+
+
+class Aws(unittest.TestCase):
+    """Partes que falam com a AWS, com clientes falsos."""
+
+    def test_data_api_confirma_ou_desfaz(self):
+        api = mock.Mock()
+        api.exceptions.DatabaseResumingException = type("Pausado", (Exception,), {})
+        api.begin_transaction.side_effect = [api.exceptions.DatabaseResumingException(), {"transactionId": "t"}] * 2
+        api.execute_statement.return_value = {"formattedRecords": '[{"n": 1}]'}
+        with mock.patch.dict(os.environ, CLUSTER_ARN="c", SEGREDO_ARN="s"), mock.patch("banco.time.sleep"):
+            with banco.data_api(api) as consultar:
+                self.assertEqual(consultar("SELECT :a, :b", a="x", b=2), [{"n": 1}])
+            self.assertEqual(api.execute_statement.call_args.kwargs["parameters"], [{"name": "a", "value": {"stringValue": "x"}}, {"name": "b", "value": {"longValue": 2}}])
+            api.commit_transaction.assert_called_once()
+            with self.assertRaises(ZeroDivisionError), banco.data_api(api):
+                raise ZeroDivisionError
+            api.rollback_transaction.assert_called_once()
+
+    def test_paginas_grandes(self):
+        with mock.patch.object(banco, "PAGINA", 50):
+            self.assertEqual(len(dados_de(DISTRIBUIDORA)[1]), 162)
+
+    def test_rf07_mensagens_do_s3_com_reserva(self):
+        with mock.patch.dict(os.environ, BUCKET_MENSAGENS="b"):
+            for resposta, esperado in (({"mes_incompleto": "Novo texto."}, "Novo texto."), ({"mes_incompleto": "{errado}"}, mensagens.PADRAO["mes_incompleto"]),
+                                       (OSError(), mensagens.PADRAO["mes_incompleto"])):
+                with mock.patch.dict(mensagens._cache, ate=0.0, textos=mensagens.PADRAO), mock.patch.object(mensagens, "_buscar", side_effect=[resposta]):
+                    self.assertEqual(mensagens.texto("mes_incompleto"), esperado)
+
+    def test_template_aponta_para_funcoes_que_existem(self):
+        template = (RAIZ / "infra" / "template.yaml").read_text(encoding="utf-8")
+        usados = set(re.findall(r"Handler: (\w+)\.(\w+)", template))
+        self.assertEqual(usados, {("conector_mcp", "tratar"), *(("funcoes", f) for f in FERRAMENTAS)})
+        self.assertTrue(all(callable(getattr({"funcoes": funcoes, "conector_mcp": conector_mcp}[m], f)) for m, f in usados))
+
+
+class Desempenho(unittest.TestCase):
+    def test_rnf01_excel_com_10_mil_vendas(self):
+        perfil, vendas, contas = dados_de(DISTRIBUIDORA)
+        muitas = [{**v, "id": f"{v['id']}-{i}"} for i in range(62) for v in vendas]
+        inicio = monotonic()
+        with tempfile.TemporaryDirectory() as t:
+            executar("gerar_relatorio_excel", {}, (perfil, sorted(muitas, key=lambda v: v["data"]), contas), t)
+        segundos = monotonic() - inicio
+        print(f"excel_10_mil={segundos:.1f}")
+        self.assertLess(segundos, 12)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+boto3>=1.40,<2
+psycopg[binary]>=3.2,<4
+pixeltable-pgserver>=0.7,<0.8
+ruff==0.17.8
+cfn-lint>=1.40,<2
+bandit>=1.8,<2
+pip-audit>=2.9,<3
+coverage>=7.10,<8

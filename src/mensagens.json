@@ -1,0 +1,18 @@
+{
+  "split_sim": "O imposto total não muda. Ele só sai mais cedo do seu caixa.",
+  "split_nao": "Nada muda para você agora. {motivo}",
+  "motivo_simples": "No Simples tradicional, IBS e CBS continuam no DAS. O split não se aplica na primeira fase.",
+  "motivo_sem_vendas": "O regime permite, mas não há vendas a empresas por Pix ou boleto.",
+  "motivo_sim": "Vende a outras empresas por Pix ou boleto e recolhe IBS e CBS pelo regime regular.",
+  "alerta_falta": "Com split, falta dinheiro na semana de {semana}.",
+  "acao_cobrar": "Cobre os {total} em atraso. {cliente} deve o maior valor. Recuperando {parte}, seu menor saldo fica em {saldo}.",
+  "acao_contador_split": "Mostre o Excel ao seu contador antes de aderir. Na primeira fase, o split é opcional.",
+  "acao_credito": "Pergunte a ele como usar o crédito das compras, para o imposto separado não ficar parado.",
+  "acao_contador_simples": "Converse com seu contador na próxima janela de opção do Simples.",
+  "aviso_split": "Na primeira fase, o split é opcional e só entre empresas.",
+  "cobranca": "Olá, {cliente}! O pagamento de {valor}, com vencimento em {vencimento}, ainda aparece em aberto. Se já pagou, pode desconsiderar. Quer que eu envie o Pix?",
+  "cobranca_nao_enviada": "Nenhuma mensagem foi enviada.",
+  "mes_incompleto": "O último mês está incompleto.",
+  "sem_vendas": "Ainda não há vendas registradas para analisar.",
+  "excel_conteudo": "Antes e depois na primeira aba. Projeção, vendas, cobranças, impostos e premissas nas outras."
+}

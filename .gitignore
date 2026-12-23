@@ -1,4 +1,7 @@
 .venv/
-.env
+.local/
+.aws-sam/
 __pycache__/
-relatorios/*.xlsx
+.coverage
+.env
+*.xlsx
