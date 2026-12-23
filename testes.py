@@ -1,5 +1,6 @@
 """Confere o projeto sem internet e sem IA. Rodar: python testes.py"""
 import asyncio
+import base64
 import io
 import json
 import subprocess
@@ -178,6 +179,27 @@ class Testes(unittest.TestCase):
             for texto in ("Agora: Clínica", "Nada muda para você", "Opções: clinica, distribuidora", "Posso mostrar"):
                 self.assertIn(texto, r.stdout)
             self.assertEqual(len(list(Path(pasta).glob("*.xlsx"))), 2)  # o segundo não apaga o primeiro
+
+    def test_demonstracao_usa_os_numeros_do_projeto(self):
+        import gerar_demo
+        pagina = (gerar_demo.PASTA / "izap-demo.html").read_text(encoding="utf-8")
+        salvos = json.loads(pagina.split("const DADOS = ", 1)[1].split(";\n", 1)[0])
+        self.assertNotRegex(pagina, r"(src|href)=.https?:")  # precisa abrir sem internet
+        for atual, salvo in zip(gerar_demo.montar_dados(), salvos, strict=True):
+            with self.subTest(atual["id"]):
+                devem = executar("cobrancas_em_atraso", {}, atual["id"])
+                split = executar("antes_e_depois", {}, atual["id"])
+                quadros = {t["id"]: t["quadro"] for t in atual["turnos"]}
+                self.assertEqual(quadros["devendo"]["itens"], devem["maiores"])
+                self.assertEqual(quadros["split"]["comparacao"], split["comparacao"])
+                projecao = calculo.projecao(atual["id"])
+                self.assertEqual(quadros["caixa"]["saldo_fim"], calculo.brl(projecao["linhas"][3]["saldo_sem_split"]))
+                arquivo = io.BytesIO(base64.b64decode(salvo["turnos"][-1]["quadro"]["conteudo"]))
+                self.assertEqual(load_workbook(arquivo).sheetnames, relatorio.ABAS)
+                for lado in (atual, salvo):  # o Excel muda a cada geração por causa da data de criação
+                    for campo in ("conteudo", "tamanho"):
+                        lado["turnos"][-1]["quadro"].pop(campo)
+                self.assertEqual(salvo, atual, "rode gerar_demo.py de novo")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iZap na conversa: demonstração</title>
+<style>
+:root{--hoje:#2a78d6;--split:#c94a1c;--cobranca:#1b9e77;--izap:#137a5b;--izap-claro:#e7f4ef;
+  --palco:#dfe5e3;--tinta:#1d2321;--suave:#5c6663;--linha:#e1e5e3}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--palco);overflow:hidden;display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--hoje);outline-offset:2px}
+
+/* barra de quem apresenta */
+.barra{display:flex;align-items:center;gap:14px;padding:10px 18px;flex:none;font-size:14px;white-space:nowrap}
+.barra strong{font-size:15px}
+.grupo{display:flex;background:#fff9;border-radius:9px;padding:3px}
+.grupo button{padding:5px 12px;border-radius:7px;color:var(--suave)}
+.grupo button[aria-pressed=true]{background:#fff;color:var(--tinta);font-weight:600;box-shadow:0 1px 2px #0002}
+.barra .fim{margin-left:auto;display:flex;gap:8px;align-items:center}
+.avancar{background:var(--izap);color:#fff;border-radius:9px;padding:7px 16px;font-weight:600}
+.avancar:disabled{opacity:.45;cursor:default}
+.leve{padding:7px 12px;border-radius:9px;color:var(--suave)}
+.leve:hover{background:#fff9}
+body.limpo .barra{display:none}
+body.limpo .palco{padding-top:18px}
+
+.palco{flex:1;min-height:0;display:flex;gap:28px;justify-content:center;padding:4px 18px 18px}
+body[data-vista=celular] .janela,body[data-vista=computador] .celular{display:none}
+
+/* as duas telas */
+.tela{--fundo:#fff;--bolha:#f0f1f1;--lado:#f7f8f8;--acao:#1d2321;--raio-bolha:20px;--fonte-ia:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  position:relative;display:flex;background:var(--fundo);overflow:hidden;min-width:0}
+body[data-estilo=claude] .tela{--fundo:#faf9f5;--bolha:#eeebe1;--lado:#f3f1e9;--acao:#b9532f;--raio-bolha:12px;--fonte-ia:Georgia,"Times New Roman",serif}
+.janela{flex:1;max-width:1240px;border-radius:12px;box-shadow:0 12px 40px #1d232126;border:1px solid #0001}
+.celular{flex:none;height:100%;max-height:840px;aspect-ratio:400/840;align-self:center;background:#101413;border-radius:46px;padding:10px;box-shadow:0 16px 44px #1d232140}
+.celular .tela{height:100%;border-radius:37px}
+.hora{display:none}
+.celular .hora{display:flex;justify-content:space-between;padding:9px 26px 0;font-size:13px;font-weight:600}
+
+.lado{width:236px;flex:none;background:var(--lado);padding:14px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px;overflow:auto}
+.lado h2{font-size:12px;font-weight:600;color:var(--suave);padding:14px 10px 4px}
+.lado button{text-align:left;padding:7px 10px;border-radius:8px}
+.lado button:hover{background:#0000000d}
+.lado button[aria-pressed=true]{background:#00000012;font-weight:600}
+.lado .rodape{margin-top:auto;padding:12px 10px 0;font-size:12px;color:var(--suave)}
+.veu{display:none}
+.celular .lado,.so-celular{display:none}
+.celular .lado{position:absolute;inset:0 22% 0 0;width:auto;z-index:6;padding-top:44px}
+.celular .menu-aberto .lado{display:flex}
+.celular .menu-aberto .veu{display:block;position:absolute;inset:0;background:#0005;z-index:5}
+
+.conversa{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+.topo{display:flex;align-items:center;gap:8px;padding:12px 18px;flex:none;font-weight:600}
+.topo .menu{display:none;padding:4px 8px;margin-left:-6px;font-size:18px;line-height:1}
+.celular .topo{padding:8px 16px}
+.celular .topo .menu{display:block}
+.selo{margin-left:auto;font-size:12px;font-weight:600;color:var(--izap);background:var(--izap-claro);border-radius:99px;padding:3px 10px}
+.fio{flex:1;overflow-y:auto;padding:8px 18px 20px;scrollbar-width:thin;scrollbar-color:#0003 transparent}
+.celular .fio{padding:6px 14px 16px;scrollbar-width:none}
+.fio>*{max-width:700px;margin-inline:auto}
+.celular .tela{font-size:15px}
+
+.inicio{padding-top:9vh;text-align:center}
+.celular .inicio{padding-top:36px}
+.inicio h1{font:600 27px/1.25 var(--fonte-ia);margin-bottom:22px;text-wrap:balance}
+.celular .inicio h1{font-size:22px}
+.conectar{text-align:left;border:1px solid var(--linha);background:#fff;border-radius:14px;padding:18px;max-width:430px;margin:0 auto}
+.conectar .linha{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.marca{width:38px;height:38px;flex:none;border-radius:10px;background:var(--izap);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.conectar ul{padding-left:20px;color:var(--suave);font-size:14px;margin-bottom:14px}
+.cheio{background:var(--izap);color:#fff;font-weight:600;border-radius:9px;padding:9px 16px}
+.conectar .cheio{width:100%}
+
+.voce{display:flex;justify-content:flex-end;margin-top:22px!important}
+.voce span{background:var(--bolha);border-radius:var(--raio-bolha);padding:9px 16px;max-width:82%}
+.ia{margin-top:18px!important}
+.acao{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--suave);margin-bottom:8px}
+.acao i{width:14px;height:14px;border-radius:50%;border:2px solid #0002;border-top-color:var(--izap);animation:gira .8s linear infinite}
+.acao.feito i{animation:none;border:0;background:var(--izap);-webkit-mask:var(--ok);mask:var(--ok)}
+.tela{--ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2 7.5l3.2 3.2L12 3.8' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes gira{to{transform:rotate(1turn)}}
+.fala{font-family:var(--fonte-ia);font-size:1.03em}
+.quadro{margin-top:12px;border:1px solid var(--linha);border-radius:14px;background:#fff;padding:16px;animation:surge .35s ease-out;font-variant-numeric:tabular-nums}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+.quadro h3{font-size:14px;font-weight:600;margin-bottom:10px}
+.nota{font-size:13px;color:var(--suave);margin-top:10px}
+
+.colunas{display:flex;gap:10px;height:150px;border-bottom:1px solid #bcc4c1}
+.colunas div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px;font-weight:600;gap:4px}
+.colunas b{width:100%;max-width:56px;background:var(--hoje);border-radius:4px 4px 0 0}
+.colunas .parcial b{opacity:.45}
+.meses{display:flex;gap:10px;font-size:13px;color:var(--suave);text-align:center;margin:4px 0 12px}
+.meses span{flex:1}
+.par{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-top:1px solid var(--linha);font-size:14.5px}
+.par span:first-child{color:var(--suave)}
+.par span:last-child{text-align:right;font-weight:600}
+.par.total span{color:var(--tinta);font-weight:700}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.celular .dupla{grid-template-columns:1fr}
+.dupla h3{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--linha);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-size:13px;color:var(--suave);font-weight:600}
+td:not(:first-child){white-space:nowrap;font-weight:600}
+.neg{color:#b3261e}
+.alerta{margin-top:12px;background:#fdf0ea;color:#8c2f0d;border-radius:9px;padding:9px 12px;font-size:14.5px;font-weight:600}
+.recado{background:#f1f6f4;border-radius:4px 14px 14px 14px;padding:11px 14px;font-size:14.5px;margin-top:14px}
+.linha-botoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vazado{border:1px solid #c6cecb;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14.5px}
+.vazado:hover{background:#0000000a}
+
+.legenda{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--suave)}
+.legenda i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.grafico{position:relative;margin-top:6px}
+.grafico svg{display:block;width:100%;touch-action:pan-y}
+.grafico text{font-size:12px;fill:var(--suave)}
+.grafico .marco{font-weight:700;fill:var(--tinta);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.dica{position:absolute;top:0;pointer-events:none;background:#1d2321;color:#fff;font-size:12.5px;border-radius:7px;padding:6px 9px;white-space:nowrap;z-index:2}
+details{margin-top:8px;font-size:13px}
+summary{cursor:pointer;color:var(--suave)}
+details table{font-size:13px}
+details td,details th{padding:4px 6px}
+
+.arquivo{display:flex;gap:12px;align-items:center}
+.icone{width:42px;height:50px;border-radius:6px;background:#1d7044;color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.arquivo div{min-width:0}
+.arquivo b{display:block;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.arquivo small{color:var(--suave);font-size:13px}
+
+.fichas{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 10px;max-width:736px;margin:0 auto;width:100%}
+.fichas button{border:1px solid #cfd6d3;background:#fff;border-radius:99px;padding:6px 14px;font-size:14px}
+.fichas button:hover{border-color:var(--izap)}
+.celular .fichas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 14px 8px}
+.celular .fichas button{flex:none}
+.escrever{display:flex;align-items:center;gap:8px;border:1px solid #cfd6d3;background:#fff;border-radius:26px;padding:7px 7px 7px 18px;margin:0 auto;width:calc(100% - 36px);max-width:700px}
+.celular .escrever{width:calc(100% - 24px)}
+.escrever:focus-within{border-color:#8a9591}
+.escrever input{flex:1;min-width:0;border:0;outline:0;background:none;padding:5px 0}
+.escrever button{width:36px;height:36px;flex:none;border-radius:50%;background:var(--acao);color:#fff;display:grid;place-items:center}
+.aviso{text-align:center;font-size:12px;color:var(--suave);padding:7px 12px 10px}
+
+.previa{position:absolute;inset:0 0 0 auto;width:min(660px,72%);background:#fff;z-index:4;display:flex;flex-direction:column;border-left:1px solid var(--linha);box-shadow:-12px 0 32px #0000001a;animation:entra .25s ease-out}
+.celular .previa{width:100%;inset:44px 0 0;border:0;border-radius:18px 18px 0 0;animation-name:sobe}
+@keyframes entra{from{transform:translateX(40px);opacity:0}}
+@keyframes sobe{from{transform:translateY(60px);opacity:0}}
+.previa header{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--linha)}
+.previa header b{flex:1;font-size:14px;line-height:1.35}
+.folha{flex:1;overflow:auto;padding:12px 16px}
+.folha table{width:auto;min-width:100%;font-size:13px}
+.folha td{padding:6px 10px 6px 0;font-weight:400;max-width:340px}
+.celular .folha table{font-size:12px}
+.celular .folha td{padding-right:7px}
+.folha td:first-child{white-space:normal;min-width:90px}
+.folha td.longo{white-space:normal;min-width:200px;text-align:left}
+.folha tr.titulo td{font-weight:700;color:#1f3a5f;font-size:15px}
+.abas{display:flex;overflow-x:auto;border-top:1px solid var(--linha);background:#f5f7f6;flex:none;scrollbar-width:thin}
+.abas button{padding:9px 13px;font-size:13px;white-space:nowrap;color:var(--suave);border-bottom:3px solid transparent}
+.abas button[aria-selected=true]{color:#1d7044;font-weight:700;border-color:#1d7044;background:#fff}
+.torrada{position:absolute;left:50%;bottom:118px;transform:translateX(-50%);background:#1d2321;color:#fff;border-radius:9px;padding:9px 16px;font-size:14px;z-index:8;width:max-content;max-width:88%}
+
+@media (max-width:1180px){.barra .dica-tecla{display:none}.janela .lado{display:none}}
+/* aberto em um celular de verdade: a conversa ocupa a tela toda */
+@media (max-width:760px){
+  .barra,.janela,.celular .hora{display:none!important}
+  body .celular{display:block!important}
+  .palco{padding:0}
+  .celular{width:100%;height:100%;max-height:none;aspect-ratio:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+  .celular .tela{border-radius:0}
+  .celular .topo{padding-top:max(12px,env(safe-area-inset-top))}
+  .escrever input{font-size:16px}
+  .so-celular{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body data-vista="lado-a-lado" data-estilo="chatgpt">
+<div class="barra">
+  <strong>iZap na conversa</strong>
+  <div class="grupo" role="group" aria-label="Tela" data-opcao="vista">
+    <button data-valor="computador">Computador</button><button data-valor="celular">Celular</button><button data-valor="lado-a-lado">Lado a lado</button>
+  </div>
+  <div class="grupo" role="group" aria-label="Estilo" data-opcao="estilo">
+    <button data-valor="chatgpt">Estilo ChatGPT</button><button data-valor="claude">Estilo Claude</button>
+  </div>
+  <div class="fim">
+    <span class="dica-tecla" style="color:var(--suave)">→ avança, H esconde a barra</span>
+    <button class="leve" id="reiniciar">Recomeçar</button>
+    <button class="avancar" id="avancar">Avançar</button>
+  </div>
+</div>
+<main class="palco">
+  <div class="janela tela" data-tela></div>
+  <div class="celular"><div class="tela" data-tela></div></div>
+</main>
+<script>
+"use strict";
+const DADOS = /*DADOS*/[];
+const CORES = {hoje: "var(--hoje)", split: "var(--split)", cobranca: "var(--cobranca)"};
+const calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function el(tag, classe, ...filhos) {
+  const [nome, tipo] = tag.split(":"), e = document.createElement(nome);
+  if (tipo) e.type = tipo;
+  if (classe) e.className = classe;
+  e.append(...filhos.filter(f => f != null));
+  return e;
+}
+function botao(texto, classe, aoClicar) { const b = el("button:button", classe, texto); b.onclick = aoClicar; return b; }
+function svg(tag, atributos, texto) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const k in atributos) e.setAttribute(k, atributos[k]);
+  if (texto != null) e.textContent = texto;
+  return e;
+}
+const valor = (tag, t) => el(tag, t.startsWith("-") ? "neg" : "", t);
+const par = (a, b, classe = "") => el("div", "par " + classe, el("span", "", a), el("span", "", b));
+function tabela(cabecalho, linhas) {
+  return el("table", "", el("thead", "", el("tr", "", ...cabecalho.map(c => el("th", "", c)))),
+    el("tbody", "", ...linhas.map(l => el("tr", "", ...l.map(c => valor("td", c))))));
+}
+
+/* ---------- gráfico de linhas ---------- */
+function grafico(g) {
+  const caixa = el("div", "grafico"), dica = el("div", "dica");
+  dica.hidden = true;
+  const legenda = el("div", "legenda", ...g.series.map(s => { const i = el("i"); i.style.background = CORES[s.cor]; return el("span", "", i, s.nome); }));
+  const todos = g.series.flatMap(s => s.valores), alto = Math.max(...todos), baixo = Math.min(0, ...todos);
+  const passo = [5e3, 1e4, 2e4, 5e4, 1e5].find(p => (alto - baixo) / p <= 5) || 2e5;
+  const topo = Math.ceil(alto / passo) * passo, piso = Math.floor(baixo / passo) * passo, A = 210, m = {e: 52, d: 20, c: 14, b: 24};
+  function desenhar() {
+    const L = Math.round(caixa.clientWidth);
+    if (!L) return;
+    const n = g.semanas.length, x = i => m.e + i * (L - m.e - m.d) / (n - 1), y = v => m.c + (topo - v) * (A - m.c - m.b) / (topo - piso);
+    const d = svg("svg", {viewBox: `0 0 ${L} ${A}`, height: A, role: "img", "aria-label": "Saldo do caixa por semana: " + g.series.map(s => s.nome).join(" e ")});
+    for (let v = piso; v <= topo; v += passo) {
+      d.append(svg("line", {x1: m.e, x2: L - m.d, y1: y(v), y2: y(v), stroke: v === 0 ? "#7d8884" : "#e6eae8"}));
+      d.append(svg("text", {x: m.e - 8, y: y(v) + 4, "text-anchor": "end"}, v === 0 ? "0" : v / 1000 + " mil"));
+    }
+    const cada = L < 420 ? 4 : 2;
+    g.semanas.forEach((s, i) => i % cada === 0 && d.append(svg("text", {x: x(i), y: A - 6, "text-anchor": "middle"}, s)));
+    for (const s of g.series)
+      d.append(svg("polyline", {points: s.valores.map((v, i) => x(i) + "," + y(v)).join(" "), fill: "none", stroke: CORES[s.cor], "stroke-width": 2, "stroke-linejoin": "round", style: `stroke:${CORES[s.cor]}`}));
+    const foco = g.series[1], k = foco.valores.indexOf(Math.min(...foco.valores));
+    d.append(svg("circle", {cx: x(k), cy: y(foco.valores[k]), r: 5, style: `fill:${CORES[foco.cor]}`, stroke: "#fff", "stroke-width": 2}));
+    const perto = k > n / 2;
+    d.append(svg("text", {class: "marco", x: x(k) + (perto ? -9 : 9), y: piso < 0 ? Math.max(y(0), y(foco.valores[k])) + 15 : y(foco.valores[k]) + (y(0) - y(foco.valores[k]) > 15 ? 13 : -9), "text-anchor": perto ? "end" : "start"}, "Menor: " + foco.textos[k]));
+    const cursor = svg("line", {y1: m.c, y2: A - m.b, stroke: "#7d8884", visibility: "hidden"});
+    d.append(cursor);
+    d.onpointermove = ev => {
+      const i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - d.getBoundingClientRect().left - m.e) / (L - m.e - m.d) * (n - 1))));
+      cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.setAttribute("visibility", "visible");
+      dica.replaceChildren(el("div", "", "Semana de " + g.semanas[i]), ...g.series.map(s => el("div", "", `${s.nome}: ${s.textos[i]}`)));
+      dica.hidden = false;
+      dica.style.left = Math.max(0, Math.min(L - dica.offsetWidth, x(i) + (i > n / 2 ? -dica.offsetWidth - 10 : 10))) + "px";
+    };
+    d.onpointerleave = () => { dica.hidden = true; cursor.setAttribute("visibility", "hidden"); };
+    caixa.replaceChildren(d, dica);
+  }
+  new ResizeObserver(desenhar).observe(caixa);
+  return [el("h3", "", "Saldo do caixa por semana"), legenda, caixa,
+    el("details", "", el("summary", "", "Ver os números"), tabela(["Semana", ...g.series.map(s => s.nome)], g.semanas.map((s, i) => [s, ...g.series.map(z => z.textos[i])])))];
+}
+
+/* ---------- quadros da resposta ---------- */
+const QUADROS = {
+  vendas(q) {
+    const maior = Math.max(...q.meses.map(m => m.valor)), ultimo = q.meses.length - 1;
+    return [el("h3", "", "Vendas por mês"),
+      el("div", "colunas", ...q.meses.map((m, i) => { const b = el("b"); b.style.height = m.valor / maior * 118 + "px"; return el("div", i === ultimo ? "parcial" : "", m.texto.replace("R$ ", ""), b); })),
+      el("div", "meses", ...q.meses.map((m, i) => el("span", "", i === ultimo ? `${m.mes} (até ${q.ate.slice(0, 5)})` : m.mes))),
+      ...q.resumo.map(r => par(...r))];
+  },
+  caixa(q) {
+    return [el("div", "dupla",
+        el("div", "", el("h3", "", "Entra"), ...q.entra.map(r => par(...r)), par("Total", q.total_entra, "total")),
+        el("div", "", el("h3", "", "Sai"), ...q.sai.map(r => par(...r)), par("Total", q.total_sai, "total"))),
+      el("h3", "", "Contas a pagar"), tabela(["Conta", "Vence", "Valor"], q.contas.map(c => [c.nome, c.vence, c.valor])),
+      el("p", "nota", `Previsão até ${q.ate}. As vendas novas repetem a média das últimas 12 semanas.`)];
+  },
+  devendo(q, tela) {
+    const copiar = botao("Copiar mensagem", "vazado", async () => {
+      try { await navigator.clipboard.writeText(q.mensagem); avisar(tela, "Mensagem copiada"); }
+      catch { avisar(tela, "O navegador não deixou copiar"); }
+    });
+    return [tabela(["Cliente", "Atraso", "Valor"], q.itens.map(i => [i.cliente, i.dias_de_atraso + " dias", i.valor])),
+      el("div", "recado", q.mensagem), el("div", "linha-botoes", copiar), el("p", "nota", "Nenhuma mensagem foi enviada.")];
+  },
+  split(q) {
+    if (!q.afeta) return [el("h3", "", "Hoje e com split: tudo igual"), tabela(["", "Hoje", "Com split"], q.comparacao.map(c => [c.item, c.hoje, c.com_split]))];
+    return [tabela(["", "Hoje", "Com split"], q.comparacao.map(c => [c.item, c.hoje, c.com_split])),
+      q.alerta ? el("p", "alerta", "Atenção: " + q.alerta) : null, espaco(), ...grafico(q.grafico), el("p", "nota", q.aviso)];
+  },
+  cobrar(q) { return grafico(q.grafico); },
+  excel(q, tela) {
+    return [el("div", "arquivo", el("div", "icone", "XLSX"), el("div", "", el("b", "", q.nome), el("small", "", `Excel, ${q.tamanho}, ${q.abas.length} abas`))),
+      el("div", "linha-botoes", botao("Baixar", "cheio", () => baixar(q, tela)), botao("Ver prévia", "vazado", () => abrirPrevia(q, tela)))];
+  }
+};
+function espaco() { const e = el("div"); e.style.height = "16px"; return e; }
+
+function baixar(q, tela) {
+  const bytes = Uint8Array.from(atob(q.conteudo), c => c.charCodeAt(0));
+  const url = URL.createObjectURL(new Blob([bytes], {type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  const a = el("a"); a.href = url; a.download = q.nome;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  avisar(tela, "Download iniciado");
+}
+function avisar(tela, texto) {
+  tela.raiz.querySelector(".torrada")?.remove();
+  const t = el("div", "torrada", texto); t.setAttribute("role", "status");
+  tela.raiz.append(t); setTimeout(() => t.remove(), 2600);
+}
+function abrirPrevia(q, tela) {
+  tela.raiz.querySelector(".previa")?.remove();
+  const folha = el("div", "folha"), abas = el("div", "abas"), painel = el("section", "previa",
+    el("header", "", el("b", "", q.nome), botao("Baixar", "cheio", () => baixar(q, tela)), botao("Fechar", "vazado", () => painel.remove())), folha, abas);
+  painel.setAttribute("aria-label", "Prévia do Excel"); abas.setAttribute("role", "tablist");
+  function mostrar(aba, b) {
+    [...abas.children].forEach(x => x.setAttribute("aria-selected", x === b));
+    const colunas = Math.max(...aba.linhas.map(l => l.length));
+    folha.replaceChildren(el("table", "", el("tbody", "", ...aba.linhas.map((l, i) => {
+      const cheias = l.filter(Boolean).length;
+      if (cheias === 1 && l[0]) { const td = el("td", "longo", l[0]); td.colSpan = colunas; return el("tr", i === 0 ? "titulo" : "", td); }
+      return el("tr", "", ...l.map(c => { const td = valor("td", c); if (c.length > 34) td.classList.add("longo"); return td; }));
+    }))), el("p", "nota", (aba.restantes ? `Mais ${aba.restantes} linhas no arquivo. ` : "") + "Fórmulas e gráficos aparecem ao abrir no Excel."));
+    folha.scrollTop = folha.scrollLeft = 0;
+  }
+  q.abas.forEach(a => { const b = botao(a.nome, "", () => mostrar(a, b)); b.setAttribute("role", "tab"); abas.append(b); });
+  tela.raiz.append(painel); mostrar(q.abas[0], abas.firstChild);
+}
+
+/* ---------- estado e roteiro ---------- */
+let empresa = DADOS[0], conectado = false, feitos = new Set(), ocupado = false, rapido = false, sessao = 0, acordar = null;
+const telas = [...document.querySelectorAll("[data-tela]")].map(criarTela);
+const espera = ms => rapido || calmo ? Promise.resolve() : new Promise(ok => { const t = setTimeout(ok, ms); acordar = () => { clearTimeout(t); ok(); }; });
+const simples = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const rolar = () => telas.forEach(t => { t.fio.scrollTop = t.fio.scrollHeight; });
+const proximo = () => empresa.turnos.find(t => !feitos.has(t.id));
+
+function criarTela(raiz) {
+  const tela = {raiz}, entrada = el("input:text"), enviar = el("button:submit");
+  entrada.placeholder = "Pergunte sobre o seu negócio"; entrada.setAttribute("aria-label", "Sua pergunta"); enviar.setAttribute("aria-label", "Enviar");
+  const seta = svg("svg", {width: 18, height: 18, viewBox: "0 0 18 18"}); seta.append(svg("path", {d: "M9 15V3M4 8l5-5 5 5", fill: "none", stroke: "currentColor", "stroke-width": 2})); enviar.append(seta);
+  const form = el("form", "escrever", entrada, enviar);
+  form.onsubmit = ev => { ev.preventDefault(); const t = entrada.value.trim(); if (t && !ocupado) { entrada.value = ""; perguntar(t); } };
+  const menu = botao("☰", "menu", () => raiz.classList.add("menu-aberto")); menu.setAttribute("aria-label", "Abrir menu");
+  const veu = el("div", "veu"); veu.onclick = () => raiz.classList.remove("menu-aberto");
+  Object.assign(tela, {entrada, lado: el("nav", "lado"), titulo: el("span"), selo: el("span", "selo", "iZap conectada"), fio: el("div", "fio"), fichas: el("div", "fichas")});
+  raiz.append(tela.lado, veu, el("div", "conversa", el("div", "hora", el("span", "", "9:41"), el("span", "", "5G")),
+    el("div", "topo", menu, tela.titulo, tela.selo), tela.fio, tela.fichas, form, el("p", "aviso", "Simulação com dados fictícios")));
+  tela.fio.addEventListener("scroll", () => { document.getElementById("avancar").disabled = conectado && !ocupado && !proximo() && !faltaVer().length; });
+  return tela;
+}
+function pintar() {
+  for (const t of telas) {
+    const fechar = f => () => { t.raiz.classList.remove("menu-aberto"); f(); };
+    const opcao = (texto, ativo, f) => { const b = botao(texto, "", fechar(f)); b.setAttribute("aria-pressed", ativo); return b; };
+    t.lado.replaceChildren(botao("Nova conversa", "", fechar(recomecar)), el("h2", "", "Empresa de exemplo"),
+      ...DADOS.map(e => opcao(e.nome, e === empresa, () => { empresa = e; recomecar(); })),
+      el("h2", "", "Perguntas"), ...empresa.turnos.map(p => botao(p.atalho, "", fechar(() => ocupado || rodar(p)))),
+      el("div", "so-celular", el("h2", "", "Estilo"), opcao("ChatGPT", document.body.dataset.estilo === "chatgpt", () => mudar("estilo", "chatgpt")), opcao("Claude", document.body.dataset.estilo === "claude", () => mudar("estilo", "claude"))),
+      el("p", "rodape", empresa.setor));
+    t.titulo.textContent = document.body.dataset.estilo === "claude" ? "Claude" : "ChatGPT";
+    t.selo.hidden = !conectado;
+    t.fichas.replaceChildren(...(conectado && !ocupado ? empresa.turnos.filter(p => !feitos.has(p.id)).slice(0, 3).map(p => botao(p.atalho, "", () => rodar(p))) : []));
+  }
+  document.querySelectorAll("[data-opcao] button").forEach(b => b.setAttribute("aria-pressed", document.body.dataset[b.parentNode.dataset.opcao] === b.dataset.valor));
+  document.getElementById("avancar").disabled = conectado && !ocupado && !proximo() && !faltaVer().length;
+}
+function mudar(opcao, v) { document.body.dataset[opcao] = v; pintar(); rolar(); }
+function recomecar() {
+  sessao++; acordar?.(); conectado = ocupado = rapido = false; feitos = new Set();
+  for (const t of telas) {
+    t.raiz.querySelector(".previa")?.remove(); t.entrada.value = "";
+    t.fio.replaceChildren(el("div", "inicio", el("h1", "", "Como posso ajudar no seu negócio hoje?"),
+      el("div", "conectar", el("div", "linha", el("div", "marca", "iZ"), el("div", "", el("b", "", "Conectar a iZap"), el("br"), empresa.nome)),
+        el("ul", "", el("li", "", "Vê suas vendas, contas e cobranças"), el("li", "", "Cria o Excel para o seu contador"), el("li", "", "Não envia mensagens nem movimenta dinheiro")),
+        botao("Conectar", "cheio", conectar))));
+  }
+  pintar();
+}
+function conectar() {
+  if (conectado) return;
+  conectado = true;
+  telas.forEach(t => t.fio.replaceChildren(el("div", "inicio", el("h1", "", "iZap conectada. O que você quer saber?"))));
+  pintar();
+}
+function falar(texto) { telas.forEach(t => t.fio.append(el("div", "voce", el("span", "", texto)))); rolar(); }
+
+async function responder(acao, texto, quadro) {
+  const s = sessao, blocos = telas.map(t => {
+    const a = el("div", "acao", el("i"), acao ? `iZap: ${acao}...` : "Pensando..."), f = el("p", "fala"), b = el("div", "ia", a, f);
+    t.fio.append(b); return {t, a, f, b};
+  });
+  rolar();
+  await espera(quadro?.tipo === "excel" ? 2200 : 1300);
+  if (s !== sessao) return false;
+  blocos.forEach(({a}) => { if (acao) { a.classList.add("feito"); a.lastChild.textContent = `iZap: ${acao}`; } else a.remove(); });
+  let dito = "";
+  for (const p of texto.replaceAll("-R$", "-\u2060R$").replaceAll("R$ ", "R$\u00a0").split(" ")) {
+    dito += (dito ? " " : "") + p;
+    blocos.forEach(({f}) => { f.textContent = dito; }); rolar();
+    await espera(38);
+    if (s !== sessao) return false;
+  }
+  if (quadro) blocos.forEach(({t, b}) => b.append(el("div", "quadro", ...QUADROS[quadro.tipo](quadro, t).filter(Boolean))));
+  // mostra a resposta desde a pergunta, sem esconder o começo de um quadro alto
+  requestAnimationFrame(() => blocos.forEach(({t, b}) => { t.fio.scrollTop = Math.max(0, b.previousSibling.offsetTop - t.fio.offsetTop - 8); }));
+  return true;
+}
+async function comecar(f) {
+  if (ocupado) return;
+  const s = sessao; ocupado = true; rapido = false; pintar();
+  try { await f(s); } finally { if (s === sessao) { ocupado = rapido = false; pintar(); } }
+}
+function rodar(turno) {
+  conectar();
+  return comecar(async s => {
+    for (let i = 1; i <= turno.pergunta.length; i++) {
+      telas.forEach(t => { t.entrada.value = turno.pergunta.slice(0, i); });
+      await espera(24);
+      if (s !== sessao) return;
+    }
+    await espera(300);
+    if (s !== sessao) return;
+    telas.forEach(t => { t.entrada.value = ""; });
+    falar(turno.pergunta);
+    if (await responder(turno.acao, turno.resposta, turno.quadro)) feitos.add(turno.id);
+  });
+}
+function perguntar(texto) {
+  if (!conectado) return telas.forEach(t => avisar(t, "Conecte a iZap primeiro"));
+  const t = simples(texto), nota = p => Math.max(0, ...p.palavras.filter(x => t.includes(x)).map(x => x.length));
+  const achado = [...empresa.turnos].sort((a, b) => nota(b) - nota(a))[0];
+  return comecar(async () => {
+    falar(texto);
+    if (nota(achado)) { if (await responder(achado.acao, achado.resposta, achado.quadro)) feitos.add(achado.id); }
+    else await responder("", "Nesta demonstração eu respondo sobre vendas, caixa, quem está devendo, reforma tributária e o Excel para o contador.");
+  });
+}
+// telas visíveis em que a última resposta continua abaixo
+const faltaVer = () => telas.filter(t => t.fio.clientHeight && t.fio.scrollHeight - t.fio.clientHeight - t.fio.scrollTop > 40);
+function avancar() {
+  if (ocupado) { rapido = true; acordar?.(); }
+  else if (!conectado) conectar();
+  else if (faltaVer().length) faltaVer().forEach(t => t.fio.scrollTo({top: t.fio.scrollHeight, behavior: calmo ? "auto" : "smooth"}));
+  else if (proximo()) rodar(proximo());
+}
+
+document.querySelectorAll("[data-opcao] button").forEach(b => { b.onclick = () => mudar(b.parentNode.dataset.opcao, b.dataset.valor); });
+document.getElementById("avancar").onclick = avancar;
+document.getElementById("reiniciar").onclick = recomecar;
+addEventListener("keydown", ev => {
+  if (ev.key === "PageDown") { ev.preventDefault(); return avancar(); }
+  if (ev.key === "Escape") return telas.forEach(t => { t.raiz.querySelector(".previa")?.remove(); t.raiz.classList.remove("menu-aberto"); });
+  if (ev.target.tagName === "INPUT" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  if (ev.key === "ArrowRight") avancar();
+  if (ev.key.toLowerCase() === "h") document.body.classList.toggle("limpo");
+});
+recomecar();
+</script>
+</body>
+</html>

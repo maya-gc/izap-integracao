@@ -48,6 +48,16 @@ claude mcp add izap-caixa --scope project -- .venv\Scripts\python.exe servidor_m
 
 O Excel vai para a pasta `relatorios`. Para outro lugar, use `--pasta CAMINHO`. Na aba Premissas, mude uma célula amarela e os números recalculam.
 
+## Demonstração para apresentar
+
+Abra `demo/izap-demo.html` com dois cliques. É uma simulação da conversa no ChatGPT ou no Claude, no computador e no celular. Funciona sem internet e o Excel baixado é o do projeto.
+
+- Seta para a direita ou Page Down (passador de slides): avança. Durante uma resposta, mostra o resto na hora.
+- `H`: esconde a barra de cima. `Esc`: fecha a prévia do Excel.
+- No celular: envie o arquivo para o aparelho e abra no navegador. A conversa ocupa a tela toda.
+
+As respostas são prontas, sem IA, e os números vêm do projeto. Mudou os dados ou as contas? Rode `.venv\Scripts\python.exe gerar_demo.py`. A tela fica em `demo/modelo.html`.
+
 ## Ligar ao ChatGPT
 
 ```
